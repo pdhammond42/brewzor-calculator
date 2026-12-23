@@ -7,19 +7,13 @@ import com.brewzor.converters.Temperature;
 import com.brewzor.converters.Volume;
 import com.brewzor.utils.NumberFormat;
 
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.View.OnKeyListener;
 import android.widget.EditText;
 import android.widget.TextView;
 
-public class MashInfusionCalculatorActivity extends Activity {
+public class MashInfusionCalculatorActivity extends CalculatorActivity {
 	
 	private EditText currentMashTemperatureEntry;
 	private EditText grainWeightEntry;
@@ -56,13 +50,13 @@ public class MashInfusionCalculatorActivity extends Activity {
 		prefs = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
 
 		currentMashTemperatureEntry = (EditText) findViewById(R.id.currentMashTemperatureEntry);
-		currentMashTemperatureEntry.setOnKeyListener(mKeyListener);
+		recalculateOnEdit(currentMashTemperatureEntry);
 		grainWeightEntry = (EditText) findViewById(R.id.grainWeightEntry);
-		grainWeightEntry.setOnKeyListener(mKeyListener);
+		recalculateOnEdit(grainWeightEntry);
 		waterInMashVolumeEntry = (EditText) findViewById(R.id.waterInMashVolumeEntry);
-		waterInMashVolumeEntry.setOnKeyListener(mKeyListener);
+		recalculateOnEdit(waterInMashVolumeEntry);
 		targetMashTemperatureEntry = (EditText) findViewById(R.id.targetMashTemperatureEntry);
-		targetMashTemperatureEntry.setOnKeyListener(mKeyListener);
+		recalculateOnEdit(targetMashTemperatureEntry);
 
 		currentMashTemperatureUnitType = (TextView) findViewById(R.id.currentMashTemperatureUnitType);
 		grainWeightUnitType = (TextView) findViewById(R.id.grainWeightUnitType);
@@ -81,7 +75,8 @@ public class MashInfusionCalculatorActivity extends Activity {
 		
 	}
 
-	private void calculate() {
+	@Override
+	protected void calculate() {
 		// http://brewingtechniques.com/library/backissues/issue5.4/palmer_sb.html
 		/*
 
@@ -127,7 +122,8 @@ public class MashInfusionCalculatorActivity extends Activity {
         }
 	}
 	
-	private void getPrefs() {
+	@Override
+	protected void getPrefs() {
         temperatureType = InfusionWaterTemperature.typeFromPref(Preferences.GLOBAL_TEMPERATURE_UNIT, Temperature.Unit.FAHRENHEIT);
         massType = GrainWeight.typeFromPref(Preferences.BATCH_GRAIN_MASS_UNIT, Mass.Unit.POUND);
         volumeType = InfusionWaterVolume.typeFromPref(Preferences.BATCH_MASH_VOLUME_UNIT, Volume.Unit.GALLON);
@@ -149,30 +145,4 @@ public class MashInfusionCalculatorActivity extends Activity {
     	calculatedInfusionVolumeUnitType.setText(InfusionWaterVolume.getLabelPlural());
 	}
 	
-	@Override
-	public void onResume() {
-		super.onResume();
-		getPrefs();
-		calculate();
 	}
-	
-	public OnKeyListener mKeyListener = new OnKeyListener() {
-		@Override
-		public boolean onKey(View v, int keyCode, KeyEvent event) {
-			if (event.getAction() == KeyEvent.ACTION_UP) calculate();
-			return false;
-		}
-	};
-
-	/* Creates the menu items */
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		return OptionsMenuHandler.createMenu(this, menu);
-	}
-
-	/* Handles item selections */
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		return OptionsMenuHandler.showMenu(this, item);
-	}
-}

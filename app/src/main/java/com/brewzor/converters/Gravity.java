@@ -2,6 +2,7 @@
     This file is part of Brewzor.
 
     Copyright (C) 2010 James Whiddon
+    Copyright (C) 2026 Peter Hammond
 
     Brewzor is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -45,6 +46,12 @@ public final class Gravity extends Unit<com.brewzor.converters.Gravity.Unit> {
 	public Gravity(double value, Unit type, double bcf, Context context, SharedPreferences prefs) {
 		super(value, type, Preferences.DOUBLE_PRECISION, context, prefs);
 		Gravity.setBrixCorrectionFactor(bcf);
+	}
+
+	/** Specific gravity is meaningless with fewer than three decimal places. */
+	@Override
+	protected int getPrecision() {
+		return getType() == Unit.SG ? Math.max(precision, Preferences.SG_PRECISION) : precision;
 	}
 
 	@Override

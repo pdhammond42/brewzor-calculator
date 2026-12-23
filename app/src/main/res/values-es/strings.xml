@@ -68,7 +68,7 @@
 	<string name="pressure_units_pref_summary">PSI, kPa, Bar, atmósfera</string>
 
 	<string name="hydrometer_calibration_temperature_pref">temperatura de calibración de hidrómetro</string>
-	<string name="hydrometer_calibration_temperature_pref_summary_format">%s%s (normalmente 60 y 68°F / 15 y 20°C)</string>
+	<string name="hydrometer_calibration_temperature_pref_summary_format">%1$s%2$s (normalmente 60 y 68°F / 15 y 20°C)</string>
 
 	<string name="extract_mass_units_pref">DME / LME peso</string>
 	<string name="extract_mass_units_pref_summary">gramos, kilogramos, onzas, libras</string>
@@ -86,16 +86,16 @@
 	<string name="grain_mass_units_pref_summary">gramos, kilogramos, onzas, libras</string>
 
 	<string name="water_to_grain_ratio_pref">proporción de agua / grano</string>
-	<string name="water_to_grain_ratio_pref_summary_format">%s %s por %s (normalmente equivalente a 1-1.25 quartos por libra)</string>
+	<string name="water_to_grain_ratio_pref_summary_format">%1$s %2$s por %3$s (normalmente equivalente a 1-1.25 quartos por libra)</string>
 
 	<string name="grain_absorption_ratio_pref">proporción de absorción del grano</string>
-	<string name="grain_absorption_ratio_pref_summary_format">%s %s por %s (normalmente equivalente a 1-1.25 quartos por libra)</string>
+	<string name="grain_absorption_ratio_pref_summary_format">%1$s %2$s por %3$s (normalmente equivalente a 1-1.25 quartos por libra)</string>
 
 	<string name="grain_volume_ratio_pref">agua To grano proporción</string>
-	<string name="grain_volume_ratio_pref_summary_format">%s %s por %s (normalmente equivalente a 1-1.25 quartos por libra)</string>
+	<string name="grain_volume_ratio_pref_summary_format">%1$s %2$s por %3$s (normalmente equivalente a 1-1.25 quartos por libra)</string>
 
-	<string name="boil_minutos_pref">minutos de hervor</string>
-	<string name="boil_minutos_pref_summary">normalmente 60-90 minutos</string>
+	<string name="boil_minutes_pref">minutos de hervor</string>
+	<string name="boil_minutes_pref_summary">normalmente 60-90 minutos</string>
 
 	<string name="mash_infusion_water_temperature_pref">temperatura de agua de maceración de malta</string>
 	<string name="mash_infusion_water_temperature_pref_summary">normalmente entre 170°F y 212°F</string>
@@ -112,7 +112,7 @@
 	<string name="false_bottom_height_pref_summary">usado para cálculos de volumen</string>
 
 	<string name="equipment_loss_pref">total pérdido de equipo</string>
-	<string name="equipment_loss_pref_summary_format">%s %s (cálculado sumando volumen del tonel de malta vacante y afrecho pérdido, etc.)</string>
+	<string name="equipment_loss_pref_summary_format">%1$s %2$s (cálculado sumando volumen del tonel de malta vacante y afrecho pérdido, etc.)</string>
 
 	<string name="evaporation_rate_pref">rato de evaporación % por hora</string>
 	<string name="evaporation_rate_pref_summary">Normalmente entre 5 y 15%</string>
@@ -129,8 +129,8 @@
 	<string name="current_gravity">gravedad actual</string>
 	<string name="desired_gravity">gravedad deseado</string>
 	<string name="wort_volume">volumen de mosto</string>
-	<string name="add_water_format">añade %02.2f %s de agua.</string>
-	<string name="add_extract_format">"añade %02.2f %s DME\n o \nañade %02.2f %s LME"</string>
+	<string name="add_water_format">añade %1$02.2f %2$s de agua.</string>
+	<string name="add_extract_format">"añade %1$02.2f %2$s DME\n o \nañade %3$02.2f %4$s LME"</string>
 	<string name="add_nothing_format">Todo bien.</string>
 	
 	<!-- Cylinder volumen -->
@@ -157,7 +157,7 @@
 	<string name="grain_temperature">temperatura de grano</string>
 	<string name="strike_water_volume">volumen de agua en malteado</string>
 	<string name="target_mash_temperature">temperatura de macerado deseada</string>
-	<string name="calculated_strike_water_temperature_format">%02.1f%s</string>
+	<string name="calculated_strike_water_temperature_format">%1$02.1f%2$s</string>
 
 	<!-- macerado maceración -->
 
@@ -183,7 +183,7 @@
 	<string name="batch_sparge_first_sparge_volume">volumen de primer aspersión</string>
 	<string name="batch_sparge_second_sparge_volume">volumen de segundo aspersión</string>
 	<string name="batch_sparge_total_mash_volume">volumen total de macerado</string>
-	<string name="batch_sparge_water_to_grain_ratio_format">%s/%s</string>
+	<string name="batch_sparge_water_to_grain_ratio_format">%1$s/%2$s</string>
 
 	<!-- hervir Off -->
 	
@@ -245,7 +245,7 @@
 	<string name="hydrometer_correction">corrección de hidrómetro</string>
 	<string name="temperature">temperatura</string>
 	<string name="corrected_sg">GE rectificacado</string>
-	<string name="calibration_text_format">temperatura de calibración: %01.0f%s</string>
+	<string name="calibration_text_format">temperatura de calibración: %1$01.0f%2$s</string>
 	
 	<!-- entrante mosto -->
 	

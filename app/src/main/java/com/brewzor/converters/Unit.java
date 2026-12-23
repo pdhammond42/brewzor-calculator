@@ -2,6 +2,7 @@
     This file is part of Brewzor.
 
     Copyright (C) 2010 James Whiddon
+    Copyright (C) 2026 Peter Hammond
 
     Brewzor is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -22,6 +23,8 @@ package com.brewzor.converters;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.widget.EditText;
+
+import com.brewzor.utils.NumberFormat;
 
 public abstract class Unit<T> {
 
@@ -46,17 +49,19 @@ public abstract class Unit<T> {
 	}
 
 	/**
-	 * @return the value
+	 * @return the value rounded to p decimal places, or 0 if it is not a finite number
 	 */
 	public final double getValue(final int p) {
-		return (((double)((int)((this.value * Math.pow(10, p))))) / Math.pow(10, p));
+		if (Double.isNaN(value) || Double.isInfinite(value)) return 0;
+		double scale = Math.pow(10, p);
+		return Math.round(value * scale) / scale;
 	}
 	
 	/**
-	 * @return the value
+	 * @return the value, not rounded, for use in calculations
 	 */
-	public final Double getValue() {
-		return getValue(precision);
+	public final double getValue() {
+		return value;
 	}
 	
 	public final double getRawValue() {
@@ -65,6 +70,13 @@ public abstract class Unit<T> {
 	
 	public final void setPrecision(int p) {
 		this.precision = p;
+	}
+
+	/**
+	 * @return the number of decimal places to show
+	 */
+	protected int getPrecision() {
+		return precision;
 	}
 	
 	/**
@@ -87,21 +99,15 @@ public abstract class Unit<T> {
 	 * @param defaultvalue double default value 
 	 */
 	public final void setValue(String doubleString, double defaultValue)  {
-		double fieldValue;
-		try {
-			fieldValue = Double.valueOf(doubleString);
-			setValue(fieldValue);
-		} catch (NumberFormatException e) {
-			setValue(defaultValue);
-		}
-	};
+		setValue(NumberFormat.parseDouble(doubleString, defaultValue));
+	}
 	
 	/**
 	 * @return the formatted value as a String
 	 */
 	@Override
 	public final String toString() {
-		return toString(precision);
+		return toString(getPrecision());
 	}
 
 	/**

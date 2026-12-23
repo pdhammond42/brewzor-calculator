@@ -2,6 +2,7 @@
     This file is part of Brewzor.
 
     Copyright (C) 2010 James Whiddon
+    Copyright (C) 2026 Peter Hammond
 
     Brewzor is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -24,21 +25,16 @@ import com.brewzor.calculator.R;
 import com.brewzor.converters.Volume;
 import com.brewzor.utils.NumberFormat;
 
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.View.OnClickListener;
-import android.view.View.OnKeyListener;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-public class BoilOffCalculatorActivity extends Activity {
+public class BoilOffCalculatorActivity extends CalculatorActivity {
 
 	private EditText volumeEntry;
 	private TextView volumeUnitType;
@@ -76,7 +72,7 @@ public class BoilOffCalculatorActivity extends Activity {
         prefs = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
         
         volumeEntry = (EditText) findViewById(R.id.startingVolumeEntry);
-        volumeEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(volumeEntry);
         volumeUnitType = (TextView) findViewById(R.id.startingVolumeUnitType);
         
         startEndToggleButton = (Button) findViewById(R.id.startEndToggle);
@@ -88,13 +84,13 @@ public class BoilOffCalculatorActivity extends Activity {
         });
 
         evaporationRateEntry = (EditText) findViewById(R.id.evaporationRateEntry);
-        evaporationRateEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(evaporationRateEntry);
         
         boilTimeEntry = (EditText) findViewById(R.id.boilTimeEntry);
-        boilTimeEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(boilTimeEntry);
                 
         coolingLossPercentageEntry = (EditText) findViewById(R.id.coolingLossPercentageEntry);
-        coolingLossPercentageEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(coolingLossPercentageEntry);
         
         calculatedVolumeBoiledOff = (TextView) findViewById(R.id.calculatedVolumeBoiledOff);        
         calculatedVolumeBoiledOffUnitType = (TextView) findViewById(R.id.calculatedVolumeBoiledOffUnitType);        
@@ -131,7 +127,8 @@ public class BoilOffCalculatorActivity extends Activity {
 		}
 	}
 	
-	private void calculate() {	
+	@Override
+	protected void calculate() {	
 		evaporationRate = NumberFormat.parseDouble(evaporationRateEntry.getText().toString(), 10);
 		boilTime = NumberFormat.parseDouble(boilTimeEntry.getText().toString(), 60);
 		coolingLossPercent = NumberFormat.parseDouble(coolingLossPercentageEntry.getText().toString(), 4);
@@ -157,37 +154,11 @@ public class BoilOffCalculatorActivity extends Activity {
 			calculatedFinalVolume.setText(finalVolume.toString());
 		}
 	}
-		
-	@Override
-	public void onResume() {
-		super.onResume();
-		getPrefs();
-        setButtonText();
-		calculate();
-	}
-	
-	public OnKeyListener mKeyListener = new OnKeyListener() {
-		@Override
-		public boolean onKey(View v, int keyCode, KeyEvent event) {
-			if (event.getAction() == KeyEvent.ACTION_UP) calculate();
-			return false;
-		}
-	};
 
-	/* Creates the menu items */
 	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		return OptionsMenuHandler.createMenu(this, menu);
-	}
+	protected void getPrefs() {
 
-	/* Handles item selections */
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		return OptionsMenuHandler.showMenu(this, item);
-	}
-	
-	
-	private void getPrefs() {
+		setButtonText();
 		
 		volumeType = volume.typeFromPref(Preferences.BATCH_VOLUME_UNIT, Volume.Unit.GALLON);
 		

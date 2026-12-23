@@ -2,6 +2,7 @@
     This file is part of Brewzor.
 
     Copyright (C) 2010 James Whiddon
+    Copyright (C) 2026 Peter Hammond
 
     Brewzor is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -20,8 +21,6 @@
 package com.brewzor.calculator;
 
 import com.brewzor.calculator.R;
-import com.brewzor.recipemanager.CreateRecipeActivity;
-import com.brewzor.recipemanager.FermentableActivity;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -33,12 +32,6 @@ public class OptionsMenuHandler {
 	/* Handles item selections */
 	static public boolean showMenu(Activity activity, MenuItem item) {
 	    switch (item.getItemId()) {
-	    case R.id.options_menu_add_fermentable:
-	    	activity.startActivity(new Intent(activity.getBaseContext(), FermentableActivity.class));
-	    	return false;
-	    case R.id.options_menu_add:
-	    	activity.startActivity(new Intent(activity.getBaseContext(), CreateRecipeActivity.class));
-	        return true;
 	    case R.id.options_menu_settings:
 	    	activity.startActivity(new Intent(activity.getBaseContext(), BrewzorPreferencesActivity.class));
 	        return true;
@@ -52,21 +45,9 @@ public class OptionsMenuHandler {
 	    return false;
 	}
 	
-	static public boolean createFermentableMenu(Activity activity, Menu menu) {
-	    MenuInflater inflater = activity.getMenuInflater();
-	    inflater.inflate(R.menu.fermentable_menu, menu);
-	    return true;
-	}
-	
 	static public boolean createMenu(Activity activity, Menu menu) {
 	    MenuInflater inflater = activity.getMenuInflater();
 	    inflater.inflate(R.menu.options_menu, menu);
-	    return true;
-	}
-
-	static public boolean createTimerMenu(Activity activity, Menu menu) {
-	    MenuInflater inflater = activity.getMenuInflater();
-	    inflater.inflate(R.menu.timer_menu, menu);
 	    return true;
 	}
 

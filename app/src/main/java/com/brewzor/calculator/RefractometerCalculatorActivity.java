@@ -2,6 +2,7 @@
     This file is part of Brewzor.
 
     Copyright (C) 2010 James Whiddon
+    Copyright (C) 2026 Peter Hammond
 
     Brewzor is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -24,17 +25,12 @@ import com.brewzor.calculator.R;
 import com.brewzor.converters.Gravity;
 import com.brewzor.utils.NumberFormat;
 
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.View.OnClickListener;
-import android.view.View.OnKeyListener;
 import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.EditText;
@@ -43,7 +39,7 @@ import android.widget.TableRow;
 import android.widget.TextView;
 import android.widget.AdapterView.OnItemSelectedListener;
 
-public class RefractometerCalculatorActivity extends Activity {
+public class RefractometerCalculatorActivity extends CalculatorActivity {
 
 	private SharedPreferences prefs;
 	
@@ -81,13 +77,13 @@ public class RefractometerCalculatorActivity extends Activity {
         prefs = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
 
         currentEntry = (EditText) findViewById(R.id.currentEntry);
-        currentEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(currentEntry);
 
         originalEntry = (EditText) findViewById(R.id.originalEntry);
-        originalEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(originalEntry);
 
         hydrometerEntry = (EditText) findViewById(R.id.hydrometerEntry);
-        hydrometerEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(hydrometerEntry);
 
         correctionFactorValue = (TextView) findViewById(R.id.correctionFactorValue);
     	calculatedValue = (TextView) findViewById(R.id.calculatedValue);
@@ -136,33 +132,7 @@ public class RefractometerCalculatorActivity extends Activity {
 	}
 
 	@Override
-	public void onResume() {
-		super.onResume();
-		getPrefs();
-		calculate();
-	}
-	
-	/* Creates the menu items */
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		return OptionsMenuHandler.createMenu(this, menu);
-	}
-
-	/* Handles item selections */
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		return OptionsMenuHandler.showMenu(this, item);
-	}
-	
-	public OnKeyListener mKeyListener = new OnKeyListener() {
-		@Override
-		public boolean onKey(View v, int keyCode, KeyEvent event) {
-			if (event.getAction() == KeyEvent.ACTION_UP) calculate();
-			return false;
-		}
-	};
-
-	private void calculate() {
+	protected void calculate() {
 		switch (mode) {
 			case UNFERMENTED:
 				gravity.setValue(currentEntry, 0); 
@@ -227,7 +197,8 @@ public class RefractometerCalculatorActivity extends Activity {
 	
 	}
 	
-	private void getPrefs() {
+	@Override
+	protected void getPrefs() {
 		gravityType = gravity.typeFromPref(Preferences.GLOBAL_GRAVITY_UNIT, Gravity.Unit.SG);
 		
 		correctionFactor = NumberFormat.parseDouble(prefs.getString(Preferences.GLOBAL_REFRACTOMETER_CORRECTION_FACTOR, "1"), 1.0);        
@@ -265,7 +236,6 @@ public class RefractometerCalculatorActivity extends Activity {
 				calculatedValue.setVisibility(View.VISIBLE);
 				calculatedValueDescription.setVisibility(View.VISIBLE);
 				calculatedValueDescription.setText(getString(R.string.refractometer_corrected_gravity));
-
 
 				break;
 			case FINISHED:

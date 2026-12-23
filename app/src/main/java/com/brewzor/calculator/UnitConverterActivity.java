@@ -2,6 +2,7 @@
     This file is part of Brewzor.
 
     Copyright (C) 2010 James Whiddon
+    Copyright (C) 2026 Peter Hammond
 
     Brewzor is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -27,6 +28,7 @@ import com.brewzor.converters.Mass;
 import com.brewzor.converters.Pressure;
 import com.brewzor.converters.Temperature;
 import com.brewzor.converters.Volume;
+import com.brewzor.utils.EditWatcher;
 import com.brewzor.utils.NumberFormat;
 
 import java.util.ArrayList;
@@ -35,13 +37,11 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.View.OnKeyListener;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
@@ -96,7 +96,7 @@ public class UnitConverterActivity extends ListActivity {
         pressure.setPrecision(3);
         
         unitEntry = (EditText) findViewById(R.id.unit_entry);
-        unitEntry.setOnKeyListener(mOnKeyListener);
+        unitEntry.addTextChangedListener(entryWatcher);
         
         unitCategory = (Spinner) findViewById(R.id.unit_type_spinner);
         unitCategory.setOnItemSelectedListener(new OnItemSelectedListener() {
@@ -143,6 +143,14 @@ public class UnitConverterActivity extends ListActivity {
 	public void onResume() {
 		super.onResume();
 		getPrefs();
+		getConversions();
+		entryWatcher.setEnabled(true);
+	}
+
+	@Override
+	protected void onPause() {
+		entryWatcher.setEnabled(false);
+		super.onPause();
 	}
 	
 	/* Creates the menu items */
@@ -157,15 +165,7 @@ public class UnitConverterActivity extends ListActivity {
 		return OptionsMenuHandler.showMenu(this, item);
 	}
 	
-	public OnKeyListener mOnKeyListener = new OnKeyListener() {
-		@Override
-		public boolean onKey(View v, int keyCode, KeyEvent event) {
-			if (event.getAction() != KeyEvent.ACTION_UP) return false;
-			if (unitEntry.getText().length() <= 0) return false;
-			getConversions();
-			return false;
-		}
-	};
+	private final EditWatcher entryWatcher = new EditWatcher(this::getConversions);
 
 	private void getPrefs() {
         Gravity.setBrixCorrectionFactor(NumberFormat.parseDouble(prefs.getString(Preferences.GLOBAL_REFRACTOMETER_CORRECTION_FACTOR, "1"), 1.0));

@@ -2,6 +2,7 @@
     This file is part of Brewzor.
 
     Copyright (C) 2010 James Whiddon
+    Copyright (C) 2026 Peter Hammond
 
     Brewzor is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -25,19 +26,13 @@ import com.brewzor.converters.Gravity;
 import com.brewzor.converters.Mass;
 import com.brewzor.converters.Volume;
 
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.View.OnKeyListener;
 import android.widget.EditText;
 import android.widget.TextView;
 
-public class GravityCorrectionCalculatorActivity extends Activity {
+public class GravityCorrectionCalculatorActivity extends CalculatorActivity {
 	
 	private EditText currentGravityEntry;
 	private TextView currentGravityUnitType;
@@ -69,15 +64,15 @@ public class GravityCorrectionCalculatorActivity extends Activity {
         prefs = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
 
         currentGravityEntry = (EditText) findViewById(R.id.currentGravityEntry);
-        currentGravityEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(currentGravityEntry);
         currentGravityUnitType = (TextView) findViewById(R.id.currentGravityUnitType);
         
         desiredGravityEntry = (EditText) findViewById(R.id.desiredGravityEntry);
-        desiredGravityEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(desiredGravityEntry);
         desiredGravityUnitType = (TextView) findViewById(R.id.desiredGravityUnitType);
 
         currentVolumeEntry = (EditText) findViewById(R.id.currentVolumeEntry);
-        currentVolumeEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(currentVolumeEntry);
         currentVolumeUnitType = (TextView) findViewById(R.id.currentVolumeUnitType);
         
         gravityCorrectionText = (TextView) findViewById(R.id.gravityCorrectionDescription);
@@ -92,33 +87,7 @@ public class GravityCorrectionCalculatorActivity extends Activity {
 	}
 
 	@Override
-	public void onResume() {
-		super.onResume();
-		getPrefs();
-		calculate();
-	}
-		
-	public OnKeyListener mKeyListener = new OnKeyListener() {
-		@Override
-		public boolean onKey(View v, int keyCode, KeyEvent event) {
-			if (event.getAction() == KeyEvent.ACTION_UP) calculate();
-			return false;
-		}
-	};
-	
-	/* Creates the menu items */
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		return OptionsMenuHandler.createMenu(this, menu);
-	}
-
-	/* Handles item selections */
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		return OptionsMenuHandler.showMenu(this, item);
-	}
-
-	private void calculate() {
+	protected void calculate() {
 		
 		currentGravity.setValue(currentGravityEntry, 0.0);
 		currentGravity.setType(gravityType);
@@ -169,7 +138,8 @@ public class GravityCorrectionCalculatorActivity extends Activity {
 		
 	}
 	
-	private void getPrefs() {
+	@Override
+	protected void getPrefs() {
 		
 		gravityType = currentGravity.typeFromPref(Preferences.GLOBAL_GRAVITY_UNIT, Gravity.Unit.SG);
 

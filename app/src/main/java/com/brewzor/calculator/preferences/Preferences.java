@@ -2,6 +2,7 @@
     This file is part of Brewzor.
 
     Copyright (C) 2010 James Whiddon
+    Copyright (C) 2026 Peter Hammond
 
     Brewzor is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -28,7 +29,6 @@ public class Preferences {
 	public static final int SG_PRECISION = 3;
 	
 	public static final String GLOBAL_INIT = "global.init";
-	public static final String GLOBAL_EULA_ACCEPT = "global.eula_accept";
 	public static final String GLOBAL_UNIT_CHANGE = "global.unit_change";
 	public static final String GLOBAL_TEMPERATURE_UNIT = "global.temperature_unit";
 	public static final String GLOBAL_GRAVITY_UNIT = "global.gravity_unit";
@@ -37,7 +37,6 @@ public class Preferences {
 	public static final String GLOBAL_HYDROMETER_CALIBRATION_TEMPERATURE = "global.hydrometer_calibration_temperature";
 	public static final String GLOBAL_PRESSURE_UNIT = "global.pressure_unit";
 	public static final String GLOBAL_REFRACTOMETER_CORRECTION_FACTOR = "global.refractometer_correction_factor";
-	public static final String GLOBAL_BEG_FOR_REVIEW = "global.beg_for_review";
 	
 	public static final String BATCH_VOLUME_UNIT = "batch.volume_unit";
 	public static final String BATCH_MASH_VOLUME_UNIT = "batch.mash_volume_unit";
@@ -86,34 +85,34 @@ public class Preferences {
 	        editor.putBoolean(Preferences.KETTLE_CORRECT_FOR_EXPANSION, false);
         }
         
-        if (prefs.getBoolean(Preferences.VERSION_1_1_0, false)) {
+        if (!prefs.getBoolean(Preferences.VERSION_1_1_0, false)) {
         	editor.putBoolean(Preferences.VERSION_1_1_0, true);
 	        editor.putString(Preferences.BATCH_GRAIN_ABSORPTION_RATIO, ".13");
 	        editor.putString(Preferences.BATCH_GRAIN_VOLUME_RATIO, ".08");
 	        editor.putString(Preferences.KETTLE_EQUIPMENT_LOSS, "0");
         }
 
-        if (prefs.getBoolean(Preferences.VERSION_1_2_0, false)) {
+        if (!prefs.getBoolean(Preferences.VERSION_1_2_0, false)) {
         	editor.putBoolean(Preferences.VERSION_1_2_0, true);
 	        editor.putString(Preferences.GLOBAL_UNIT_CHANGE, "US");        	
 	        editor.putString(Preferences.BATCH_INFUSION_WATER_TEMPERATURE, "212");        	
 	        editor.putString(Preferences.GLOBAL_PRESSURE_UNIT, "PSI");        	
        	}
 
-        if (prefs.getBoolean(Preferences.VERSION_1_3_0, false)) {
+        if (!prefs.getBoolean(Preferences.VERSION_1_3_0, false)) {
         	editor.putBoolean(Preferences.VERSION_1_3_0, true);
 	        editor.putString(Preferences.GLOBAL_REFRACTOMETER_CORRECTION_FACTOR, "1.04");
         }
 
-        if (prefs.getBoolean(Preferences.VERSION_1_3_1, false)) {
+        if (!prefs.getBoolean(Preferences.VERSION_1_3_1, false)) {
         	editor.putBoolean(Preferences.VERSION_1_3_1, true);
 	        editor.putString(Preferences.BATCH_MASH_VOLUME_UNIT, prefs.getString(Preferences.BATCH_VOLUME_UNIT, "GALLON"));
         }
 
-    	editor.putString(Preferences.GLOBAL_BEER_COLOR_UNIT, "SRM");
-    	editor.putString(Preferences.BATCH_MASH_MINUTES, "60");
-        if (prefs.getBoolean(Preferences.VERSION_1_4_0, false)) {
+        if (!prefs.getBoolean(Preferences.VERSION_1_4_0, false)) {
         	editor.putBoolean(Preferences.VERSION_1_4_0, true);
+	        editor.putString(Preferences.GLOBAL_BEER_COLOR_UNIT, "SRM");
+	        editor.putString(Preferences.BATCH_MASH_MINUTES, "60");
         }
         
         editor.commit();	

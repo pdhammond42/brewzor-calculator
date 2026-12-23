@@ -2,6 +2,7 @@
     This file is part of Brewzor.
 
     Copyright (C) 2010 James Whiddon
+    Copyright (C) 2026 Peter Hammond
 
     Brewzor is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -19,30 +20,27 @@
 */
 package com.brewzor.utils;
 
-import java.lang.Double;
-import java.lang.NumberFormatException;
-
-
 public class NumberFormat {
 
 	static public int parseInt(String intString, int defaultValue) {
 		int fieldValue;
 		try {
-			fieldValue = new Integer(intString);
+			fieldValue = Integer.parseInt(intString);
 			return fieldValue;
 		} catch (NumberFormatException e) {
 			return defaultValue;
 		}
 	}
 	
+	/** Accepts a comma or a point as the decimal separator, whatever the locale. */
 	static public double parseDouble(String doubleString, double defaultValue)  {
 		double fieldValue;
 		try {
-			fieldValue = new Double(doubleString);
+			fieldValue = Double.parseDouble(doubleString.replace(',', '.'));
 			return fieldValue;
 		} catch (NumberFormatException e) {
 			return defaultValue;
 		}
-	};
+	}
 	
 }

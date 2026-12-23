@@ -2,6 +2,7 @@
     This file is part of Brewzor.
 
     Copyright (C) 2010 James Whiddon
+    Copyright (C) 2026 Peter Hammond
 
     Brewzor is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -27,19 +28,13 @@ import com.brewzor.converters.Temperature;
 import com.brewzor.converters.Volume;
 import com.brewzor.utils.NumberFormat;
 
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.View.OnKeyListener;
 import android.widget.EditText;
 import android.widget.TextView;
 
-public class CarbonationCalculatorActivity extends Activity {
+public class CarbonationCalculatorActivity extends CalculatorActivity {
 
 	private EditText volumesCO2DesiredEntry;
 	private TextView calculatedCO2PressureUnitType;
@@ -81,14 +76,14 @@ public class CarbonationCalculatorActivity extends Activity {
         prefs = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
         
         volumesCO2DesiredEntry = (EditText) findViewById(R.id.volumesCO2DesiredEntry);
-        volumesCO2DesiredEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(volumesCO2DesiredEntry);
         
         beerTemperatureEntry = (EditText) findViewById(R.id.beerTemperatureEntry);
-        beerTemperatureEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(beerTemperatureEntry);
         beerTemperatureUnitType = (TextView) findViewById(R.id.beerTemperatureUnitType);        
         
         beerVolumeEntry = (EditText) findViewById(R.id.beerVolumeEntry);
-        beerVolumeEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(beerVolumeEntry);
         beerVolumeUnitType = (TextView) findViewById(R.id.beerVolumeUnitType);        
 
         calculatedCO2Pressure = (TextView) findViewById(R.id.calculatedCO2Pressure);
@@ -112,7 +107,8 @@ public class CarbonationCalculatorActivity extends Activity {
     	
 	}
 
-	private void getPrefs() {
+	@Override
+	protected void getPrefs() {
 
 		pressureType = pressure.typeFromPref(Preferences.GLOBAL_PRESSURE_UNIT, Pressure.Unit.PSI);
 		pressure.setType(pressureType);
@@ -138,35 +134,9 @@ public class CarbonationCalculatorActivity extends Activity {
         calculatedTableSugarUnitType.setText(tableSugar.getLabelAbbr());
         
 	}
-	
-	@Override
-	public void onResume() {
-		super.onResume();
-		getPrefs();
-		calculate();
-	}
-	
-	/* Creates the menu items */
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		return OptionsMenuHandler.createMenu(this, menu);
-	}
 
-	/* Handles item selections */
 	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		return OptionsMenuHandler.showMenu(this, item);
-	}
-	
-	public OnKeyListener mKeyListener = new OnKeyListener() {
-		@Override
-		public boolean onKey(View v, int keyCode, KeyEvent event) {
-			if (event.getAction() == KeyEvent.ACTION_UP) calculate();
-			return false;
-		}
-	};
-
-	private void calculate() {
+	protected void calculate() {
 		
 		volumesCO2 = NumberFormat.parseDouble(volumesCO2DesiredEntry.getText().toString(), 0.0);
 		temperature.setValue(beerTemperatureEntry, 0.0);

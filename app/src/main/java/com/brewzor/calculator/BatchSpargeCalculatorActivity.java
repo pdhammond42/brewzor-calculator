@@ -7,20 +7,14 @@ import com.brewzor.converters.Temperature;
 import com.brewzor.converters.Volume;
 import com.brewzor.utils.NumberFormat;
 
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.View.OnKeyListener;
 import android.widget.EditText;
 import android.widget.TextView;
 
 // http://hbd.org/hbd/archive/4196.html#4196-1
-public class BatchSpargeCalculatorActivity extends Activity {
+public class BatchSpargeCalculatorActivity extends CalculatorActivity {
 		
 	private SharedPreferences prefs;
 	
@@ -68,15 +62,15 @@ public class BatchSpargeCalculatorActivity extends Activity {
         prefs = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
 
         grainWeightEntry = (EditText) findViewById(R.id.grainWeightEntry);
-        grainWeightEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(grainWeightEntry);
         grainWeightUnitType = (TextView) findViewById(R.id.grainWeightUnitType);
 
         strikeVolumeEntry = (EditText) findViewById(R.id.strikeVolumeEntry);
-        strikeVolumeEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(strikeVolumeEntry);
         strikeVolumeUnitType = (TextView) findViewById(R.id.strikeVolumeUnitType);
 
         boilVolumeEntry = (EditText) findViewById(R.id.boilVolumeEntry);
-        boilVolumeEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(boilVolumeEntry);
         boilVolumeUnitType = (TextView) findViewById(R.id.boilVolumeUnitType);
 
     	calculatedWaterToGrainRatio = (TextView) findViewById(R.id.calculatedWaterToGrainRatio);
@@ -105,7 +99,8 @@ public class BatchSpargeCalculatorActivity extends Activity {
         TotalMashVolume = new Volume(0.0, Volume.Unit.GALLON, getBaseContext(), prefs);
 	}
 
-	private void calculate() {
+	@Override
+	protected void calculate() {
 
 		//Log.v("batch", "calculate() start");
 		
@@ -144,7 +139,8 @@ public class BatchSpargeCalculatorActivity extends Activity {
 
 	}
 
-	private void getPrefs() {
+	@Override
+	protected void getPrefs() {
 
 	    WaterToGrainRatio = NumberFormat.parseDouble(prefs.getString(Preferences.BATCH_WATER_TO_GRAIN_RATIO, "0"), 0);
 		
@@ -185,35 +181,5 @@ public class BatchSpargeCalculatorActivity extends Activity {
 		calculatedTotalMashVolumeUnitType.setText(TotalMashVolume.getLabelAbbr());
 		
 	}
-	
-	@Override
-	public void onResume() {
-		super.onResume();
-        getPrefs();
-		calculate();
-	}
-	
-	public OnKeyListener mKeyListener = new OnKeyListener() {
-		@Override
-		public boolean onKey(View v, int keyCode, KeyEvent event) {
-			if (event.getAction() == KeyEvent.ACTION_UP) {
-				calculate();
-			}
-			return false;
-		}
-	};
-
-	/* Creates the menu items */
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		return OptionsMenuHandler.createMenu(this, menu);
-	}
-
-	/* Handles item selections */
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		return OptionsMenuHandler.showMenu(this, item);
-	}
-	
 
 }

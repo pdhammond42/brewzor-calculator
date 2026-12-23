@@ -22,10 +22,6 @@
 <resources>
 
 	<string-array name="calculatorList">
- 		<item>@string/recipe_new_recipe</item>
- 		<item>@string/fermentables</item>
- 		<item>@string/mash_profiles</item>
- 		<item>@string/boil_additions</item>
 		<item>@string/strike_temperature</item>
 		<item>@string/gravity_correction</item>
 		<item>@string/mash_infusion</item>

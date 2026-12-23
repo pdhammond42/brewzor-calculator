@@ -2,6 +2,7 @@
     This file is part of Brewzor.
 
     Copyright (C) 2010 James Whiddon
+    Copyright (C) 2026 Peter Hammond
 
     Brewzor is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -26,19 +27,13 @@ import com.brewzor.converters.Mass;
 import com.brewzor.converters.Volume;
 import com.brewzor.utils.NumberFormat;
 
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.View.OnKeyListener;
 import android.widget.EditText;
 import android.widget.TextView;
 
-public class StrikeTemperatureCalculatorActivity extends Activity {
+public class StrikeTemperatureCalculatorActivity extends CalculatorActivity {
 
 	private EditText grainWeightEntry;
 	private TextView grainWeightUnitType;
@@ -73,19 +68,19 @@ public class StrikeTemperatureCalculatorActivity extends Activity {
         prefs = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
         
         grainWeightEntry = (EditText) findViewById(R.id.grainWeightEntry);
-        grainWeightEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(grainWeightEntry);
         grainWeightUnitType = (TextView) findViewById(R.id.grainWeightUnitType);
 
         grainTemperatureEntry = (EditText) findViewById(R.id.grainTemperatureEntry);
-        grainTemperatureEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(grainTemperatureEntry);
         grainTemperatureUnitType = (TextView) findViewById(R.id.grainTemperatureUnitType);
 
         strikeWaterVolumeEntry = (EditText) findViewById(R.id.strikeWaterVolumeEntry);
-        strikeWaterVolumeEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(strikeWaterVolumeEntry);
         strikeWaterVolumeUnitType = (TextView) findViewById(R.id.strikeWaterVolumeUnitType);
 
         targetMashTemperatureEntry = (EditText) findViewById(R.id.targetMashTemperatureEntry);
-        targetMashTemperatureEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(targetMashTemperatureEntry);
         targetMashTemperatureUnitType = (TextView) findViewById(R.id.targetMashTemperatureUnitType);
      
         calculatedStrikeWaterTemperature = (TextView) findViewById(R.id.calculatedStrikeWaterTemperature);
@@ -99,33 +94,7 @@ public class StrikeTemperatureCalculatorActivity extends Activity {
 	}
 
 	@Override
-	public void onResume() {
-		super.onResume();
-        getPrefs();
-		calculate();
-	}
-	
-	/* Creates the menu items */
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		return OptionsMenuHandler.createMenu(this, menu);
-	}
-
-	/* Handles item selections */
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		return OptionsMenuHandler.showMenu(this, item);
-	}
-	
-	public OnKeyListener mKeyListener = new OnKeyListener() {
-		@Override
-		public boolean onKey(View v, int keyCode, KeyEvent event) {
-			if (event.getAction() == KeyEvent.ACTION_UP) calculate();
-			return false;
-		}
-	};
-
-	private void calculate() {
+	protected void calculate() {
 		
 		grainWeight.setValue(grainWeightEntry, 0.0);
 		grainTemperature.setValue(grainTemperatureEntry, 0.0);
@@ -165,7 +134,8 @@ public class StrikeTemperatureCalculatorActivity extends Activity {
 	
 	}
 	
-	private void getPrefs() {
+	@Override
+	protected void getPrefs() {
 
         waterToGrainRatio = NumberFormat.parseDouble(prefs.getString(Preferences.BATCH_WATER_TO_GRAIN_RATIO, "0"), 0);
         if (waterToGrainRatio > 0) {

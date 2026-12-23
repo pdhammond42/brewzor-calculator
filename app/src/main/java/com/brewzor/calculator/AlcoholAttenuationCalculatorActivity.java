@@ -3,22 +3,17 @@ package com.brewzor.calculator;
 import com.brewzor.calculator.R;
 import com.brewzor.converters.Gravity;
 
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
-import android.view.View.OnKeyListener;
 import android.widget.AdapterView;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.AdapterView.OnItemSelectedListener;
 
-public class AlcoholAttenuationCalculatorActivity extends Activity {
+public class AlcoholAttenuationCalculatorActivity extends CalculatorActivity {
 
 	private SharedPreferences prefs;
 
@@ -53,10 +48,10 @@ public class AlcoholAttenuationCalculatorActivity extends Activity {
         currentGravity = new Gravity(0, Gravity.Unit.SG, getBaseContext(), prefs);
         
         originalEntry = (EditText) findViewById(R.id.originalEntry);
-        originalEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(originalEntry);
         originalUnitType = (TextView) findViewById(R.id.originalUnitType);
         currentEntry = (EditText) findViewById(R.id.currentEntry);
-        currentEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(currentEntry);
         currentUnitType = (TextView) findViewById(R.id.currentUnitType);
         
         abv = (TextView) findViewById(R.id.abv);
@@ -95,36 +90,10 @@ public class AlcoholAttenuationCalculatorActivity extends Activity {
         });
         
 	}
-	
-	@Override
-	public void onResume() {
-		super.onResume();
-		getPrefs();
-		calculate();
-	}
-	
-	/* Creates the menu items */
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		return OptionsMenuHandler.createMenu(this, menu);
-	}
-
-	/* Handles item selections */
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		return OptionsMenuHandler.showMenu(this, item);
-	}
-	
-	public OnKeyListener mKeyListener = new OnKeyListener() {
-		@Override
-		public boolean onKey(View v, int keyCode, KeyEvent event) {
-			if (event.getAction() == KeyEvent.ACTION_UP) calculate();
-			return false;
-		}
-	};
 
 	// http://www.pointbrewsupply.com/pdf/BeerAlcoholCalories.pdf
-	private void calculate() {
+	@Override
+	protected void calculate() {
 		//Log.v("calc", "calculate() start");
 		originalGravity.setValue(originalEntry, 0);
 		originalGravity.setType(gravityUnit);
@@ -173,7 +142,8 @@ public class AlcoholAttenuationCalculatorActivity extends Activity {
 		
 	}
 	
-	private void getPrefs() {
+	@Override
+	protected void getPrefs() {
 		
 	}
 }

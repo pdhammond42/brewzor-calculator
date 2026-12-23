@@ -62,7 +62,7 @@
 <string name="pressure_units_pref">Tryk</string>
 <string name="pressure_units_pref_summary">PSI, kPa, Bar, Atmosfære</string>
 <string name="hydrometer_calibration_temperature_pref">Hydrometer kalibreringstemperatur</string>
-<string name="hydrometer_calibration_temperature_pref_summary_format">%s%s (Normalt 60 eller 68°F/15 eller 20°C)</string>
+<string name="hydrometer_calibration_temperature_pref_summary_format">%1$s%2$s (Normalt 60 eller 68°F/15 eller 20°C)</string>
 <string name="extract_mass_units_pref">Vægt af tørret/flydende maltekstrakt</string>
 <string name="extract_mass_units_pref_summary">Gram, Kilogram, Ounces, Pounds</string>
 <string name="batch_settings">Batch indstillinger</string>
@@ -74,13 +74,13 @@
 <string name="grain_mass_units_pref_summary">Gram, Kilogram, Ounces, Pounds</string>
 <string name="water_to_grain_ratio_pref">Vand /malt forhold</string>
 
-<string name="water_to_grain_ratio_pref_summary_format">%s %s per %s (Normalt 2,5 – 3 liter pr. kg.)</string>
+<string name="water_to_grain_ratio_pref_summary_format">%1$s %2$s per %3$s (Normalt 2,5 – 3 liter pr. kg.)</string>
 <string name="grain_absorption_ratio_pref">Malt absorptions forhold</string>
 
-<string name="grain_absorption_ratio_pref_summary_format">%s %s per %s (Normalt 2,5 – 3 liter pr. kg.)</string>
+<string name="grain_absorption_ratio_pref_summary_format">%1$s %2$s per %3$s (Normalt 2,5 – 3 liter pr. kg.)</string>
 <string name="grain_volume_ratio_pref">Vand/malt forhold</string>
 
-<string name="grain_volume_ratio_pref_summary_format">%s %s per %s (Normalt 2,5 – 3 liter pr. kg.)</string>
+<string name="grain_volume_ratio_pref_summary_format">%1$s %2$s per %3$s (Normalt 2,5 – 3 liter pr. kg.)</string>
 <string name="boil_minutes_pref">Kogetid</string>
 <string name="boil_minutes_pref_summary">Normalt 60-90 minutter</string>
 <string name="mash_infusion_water_temperature_pref">Temperatur på infusionsvand</string>
@@ -95,7 +95,7 @@
 <string name="false_bottom_height_pref_summary">Bruges til volumenudregninger</string>
 <string name="equipment_loss_pref">Totalt væsketab</string>
 
-<string name="equipment_loss_pref_summary_format">%s %s (Tilbageholdt væske under falsk bund, humlerester osv.)</string>
+<string name="equipment_loss_pref_summary_format">%1$s %2$s (Tilbageholdt væske under falsk bund, humlerester osv.)</string>
 <string name="evaporation_rate_pref">Fordampning pr. time</string>
 <string name="evaporation_rate_pref_summary">Normalt mellem 5 og 15%</string>
 <string name="correct_for_expansion_pref">Korrektion for varmeudvidelse</string>
@@ -109,8 +109,8 @@
 <string name="current_gravity">Nuværende</string>
 <string name="desired_gravity">Ønsket</string>
 <string name="wort_volume">Mængde urt</string>
-<string name="add_water_format">Tilsæt %02.2f%s vand.</string>
-<string name="add_extract_format">Tilsæt %02.2f %s tørret maltekstrakt ELLER \nTilsæt %02.2f %s flydende maltekstrakt</string>
+<string name="add_water_format">Tilsæt %1$02.2f%2$s vand.</string>
+<string name="add_extract_format">Tilsæt %1$02.2f %2$s tørret maltekstrakt ELLER \nTilsæt %3$02.2f %4$s flydende maltekstrakt</string>
 <string name="add_nothing_format">Alt er i orden!</string>
 
 <!-- Cylinder Volume --> 
@@ -157,7 +157,7 @@
 <string name="batch_sparge_first_sparge_volume">Udmæsknings volumen</string>
 <string name="batch_sparge_second_sparge_volume">Sparge volumen</string>
 <string name="batch_sparge_total_mash_volume">Total mæske volumen</string>
-<string name="batch_sparge_water_to_grain_ratio_format">%s/%s</string> 
+<string name="batch_sparge_water_to_grain_ratio_format">%1$s/%2$s</string> 
 
 <!-- Boil Off -->
 <string name="boil_off">Væsketab</string>
@@ -211,7 +211,7 @@
 <string name="hydrometer_correction">Hydrometer korrektion</string>
 <string name="temperature">Temperatur</string>
 <string name="corrected_sg">Korrigeret SG</string>
-<string name="calibration_text_format">Kalibrerings temperatur: %01.0f%s</string>
+<string name="calibration_text_format">Kalibrerings temperatur: %1$01.0f%2$s</string>
 
 <!-- Starter Wort -->
 <string name="starter_wort">Starterurt</string>

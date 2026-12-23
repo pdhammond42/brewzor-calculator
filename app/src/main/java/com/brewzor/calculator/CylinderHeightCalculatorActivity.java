@@ -2,6 +2,7 @@
     This file is part of Brewzor.
 
     Copyright (C) 2010 James Whiddon
+    Copyright (C) 2026 Peter Hammond
 
     Brewzor is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -25,21 +26,16 @@ import com.brewzor.converters.Distance;
 import com.brewzor.converters.Volume;
 import com.brewzor.utils.NumberFormat;
 
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.View.OnClickListener;
-import android.view.View.OnKeyListener;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-public class CylinderHeightCalculatorActivity extends Activity {
+public class CylinderHeightCalculatorActivity extends CalculatorActivity {
 	
 	private EditText diameterEntry;
 	private TextView diameterUnitType;
@@ -93,15 +89,15 @@ public class CylinderHeightCalculatorActivity extends Activity {
         calculatedHeightUnitType = (TextView) findViewById(R.id.calculatedCylinderHeightUnitType);
 
         diameterEntry = (EditText) findViewById(R.id.diameterEntry);
-        diameterEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(diameterEntry);
         diameterUnitType = (TextView) findViewById(R.id.diameterUnitType);
 
         volumeEntry = (EditText) findViewById(R.id.volumeEntry);
-        volumeEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(volumeEntry);
         volumeUnitType = (TextView) findViewById(R.id.volumeUnitType);
         
         falseBottomHeightEntry = (EditText) findViewById(R.id.falseBottomHeightEntry);
-        falseBottomHeightEntry.setOnKeyListener(mKeyListener);
+        recalculateOnEdit(falseBottomHeightEntry);
         falseBottomHeightUnitType = (TextView) findViewById(R.id.falseBottomHeightUnitType);
     
         correctForExpansion = (TextView) findViewById(R.id.correctForExpansion);
@@ -144,35 +140,9 @@ public class CylinderHeightCalculatorActivity extends Activity {
 				heatCorrectionButton.setText(getString(R.string.no_expansion));
 		}
 	}
-	
-	@Override
-	public void onResume() {
-		super.onResume();
-		getPrefs();
-		calculate();
-	}
-	
-	/* Creates the menu items */
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		return OptionsMenuHandler.createMenu(this, menu);
-	}
 
-	/* Handles item selections */
 	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		return OptionsMenuHandler.showMenu(this, item);
-	}
-	
-	public OnKeyListener mKeyListener = new OnKeyListener() {
-		@Override
-		public boolean onKey(View v, int keyCode, KeyEvent event) {
-			if (event.getAction() == KeyEvent.ACTION_UP) calculate();
-			return false;
-		}
-	};
-	
-	private void calculate() {
+	protected void calculate() {
 		
 		diameter.setValue(diameterEntry, 0.0);
 		volume.setValue(volumeEntry, 0.0);
@@ -213,7 +183,8 @@ public class CylinderHeightCalculatorActivity extends Activity {
 		
 	}
 	
-	private void getPrefs() {
+	@Override
+	protected void getPrefs() {
     
         expansionValue = NumberFormat.parseDouble(prefs.getString(Preferences.KETTLE_COOLING_LOSS, "4.00"), 4.0);
         correctForExpansionPref = prefs.getBoolean(Preferences.KETTLE_CORRECT_FOR_EXPANSION, false);

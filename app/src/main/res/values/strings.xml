@@ -41,7 +41,7 @@
 
     <string name="app_name">Brewzor</string>
     <string name="app_name_long">Brewzor Brewing Calculator</string>
-	<string name="window_title_format">%s: %s</string>
+	<string name="window_title_format">%1$s: %2$s</string>
 
 	<string name="options_menu_settings">Settings</string>
 	<string name="options_menu_help">Help</string>
@@ -57,7 +57,7 @@
 	<string name="fermentables_item_deleted">Item deleted</string>
 	<string name="fermentables_error_item_deleted">Database delete error</string>
 	<string name="fermentables_error_invalid_id">Invalid ID</string>
-	<string name="fermentables_color_format">%01.0f\n%s</string>
+	<string name="fermentables_color_format">%1$01.0f\n%2$s</string>
 	<string name="fermentables_name">Name:</string>
 	<string name="fermentables_type">Type:</string>
 	<string name="fermentables_manufacturer">Manufacturer:</string>
@@ -110,12 +110,12 @@
 	<string name="recipe_mash_title">Mash Steps:</string>
 	<string name="recipe_add_mash_event_title">Add Mash Step</string>
 	<string name="recipe_add_step">Add Step</string>
-	<string name="recipe_mash_list_item_format">%01.1f%s for %01d minutes - %s</string>
+	<string name="recipe_mash_list_item_format">%1$01.1f%2$s for %3$01d minutes - %4$s</string>
 
 	<string name="recipe_boil_title">Boil Additions:</string>
 	<string name="recipe_add_boil_event_title">Add Boil Alarm</string>
 	<string name="recipe_add_alarm">Add</string>
-	<string name="recipe_boil_list_item_format">%01d minutes - %s</string>
+	<string name="recipe_boil_list_item_format">%1$01d minutes - %2$s</string>
 
 	<string name="recipe_cancel_schedule">@string/recipe_cancel</string>
 	
@@ -127,11 +127,11 @@
 	<string name="recipe_error_mash_temperature">Enter a mash temperature</string>
 	<string name="recipe_error_mash_ratio">Water / grain ratio should be greater than zero</string>
 	<string name="recipe_error_mash_step_exists">This mash step already exists</string>
-	<string name="recipe_error_mash_too_hot">Temperature can't be above boiling</string>
+	<string name="recipe_error_mash_too_hot">Temperature can\'t be above boiling</string>
 
 	<string name="recipe_error_boil_time">Enter a time greater than or equal to zero</string>
 	<string name="recipe_error_boil_event_exists">An alarm already exists for that time</string>
-	<string name="recipe_error_boil_time_over">Time can't be greater than the boil time</string>
+	<string name="recipe_error_boil_time_over">Time can\'t be greater than the boil time</string>
 
 	<string name="recipe_error_database">Database error</string>
 	
@@ -179,7 +179,7 @@
 
 	<string name="hydrometer_calibration_temperature_pref">Hydrometer Calibration Temperature</string>
 	<string name="hydrometer_calibration_temperature_pref_default">60</string>
-	<string name="hydrometer_calibration_temperature_pref_summary_format">%s%s (Usually 60 or 68°F / 15 or 20°C)</string>
+	<string name="hydrometer_calibration_temperature_pref_summary_format">%1$s%2$s (Usually 60 or 68°F / 15 or 20°C)</string>
 
 	<string name="extract_mass_units_pref">DME / LME Weight</string>
 	<string name="extract_mass_units_pref_summary">Grams, Kilograms, Ounces, Pounds</string>
@@ -205,15 +205,15 @@
 
 	<string name="water_to_grain_ratio_pref">Water To Grain Ratio</string>
 	<string name="water_to_grain_ratio_pref_default">0</string>
-	<string name="water_to_grain_ratio_pref_summary_format">%s %s per %s (Usually equivalent to 1-1.25 quarts per pound)</string>
+	<string name="water_to_grain_ratio_pref_summary_format">%1$s %2$s per %3$s (Usually equivalent to 1-1.25 quarts per pound)</string>
 
 	<string name="grain_absorption_ratio_pref">Grain Absorption Ratio</string>
 	<string name="grain_absorption_ratio_pref_default">0</string>
-	<string name="grain_absorption_ratio_pref_summary_format">%s %s per %s (Usually equivalent to 1-1.25 quarts per pound)</string>
+	<string name="grain_absorption_ratio_pref_summary_format">%1$s %2$s per %3$s (Usually equivalent to 1-1.25 quarts per pound)</string>
 
 	<string name="grain_volume_ratio_pref">Water To Grain Ratio</string>
 	<string name="grain_volume_ratio_pref_default">0</string>
-	<string name="grain_volume_ratio_pref_summary_format">%s %s per %s (Usually equivalent to 1-1.25 quarts per pound)</string>
+	<string name="grain_volume_ratio_pref_summary_format">%1$s %2$s per %3$s (Usually equivalent to 1-1.25 quarts per pound)</string>
 
 	<string name="mash_minutes_pref">Mash Minutes</string>
 	<string name="mash_minutes_pref_summary">Usually 60-90 minutes</string>
@@ -242,7 +242,7 @@
 	<string name="false_bottom_height_pref_default">0</string>
 
 	<string name="equipment_loss_pref">Total Equipment Loss</string>
-	<string name="equipment_loss_pref_summary_format">%s %s (Calculated by adding up mash tun deadspace, trub loss, etc.)</string>
+	<string name="equipment_loss_pref_summary_format">%1$s %2$s (Calculated by adding up mash tun deadspace, trub loss, etc.)</string>
 	<string name="equipment_loss_pref_default">0</string>
 
 	<string name="evaporation_rate_pref">Evaporation Rate % per Hour</string>
@@ -263,9 +263,9 @@
 	<string name="current_gravity">Current</string>
 	<string name="desired_gravity">Desired</string>
 	<string name="wort_volume">Wort Volume</string>
-	<string name="add_water_format">Add %02.2f %s of water.</string>
-	<string name="add_extract_format">"Add %02.2f %s DME\n OR \nAdd %02.2f %s LME"</string>
-	<string name="add_nothing_format">You're all good.</string>
+	<string name="add_water_format">Add %1$02.2f %2$s of water.</string>
+	<string name="add_extract_format">"Add %1$02.2f %2$s DME\n OR \nAdd %3$02.2f %4$s LME"</string>
+	<string name="add_nothing_format">You\'re all good.</string>
 	
 	<!-- Cylinder Volume -->
 	
@@ -297,7 +297,7 @@
 	<string name="strike_water_volume">Strike Water</string>
 	<string name="target_mash_temperature">Mash Temperature</string>
 	<string name="calculated_strike_water_temperature_default">@string/double_default</string>
-	<string name="calculated_strike_water_temperature_format">%02.1f%s</string>
+	<string name="calculated_strike_water_temperature_format">%1$02.1f%2$s</string>
 
 	<!-- Mash Infusion -->
 
@@ -324,7 +324,7 @@
 	<string name="batch_sparge_first_sparge_volume">Mash Out Volume</string>
 	<string name="batch_sparge_second_sparge_volume">Sparge Volume</string>
 	<string name="batch_sparge_total_mash_volume">Total Mash Volume</string>
-	<string name="batch_sparge_water_to_grain_ratio_format">%s/%s</string>
+	<string name="batch_sparge_water_to_grain_ratio_format">%1$s/%2$s</string>
 
 	<!-- Boil Off -->
 	
@@ -390,7 +390,7 @@
 	<string name="temperature">Temperature</string>
 	<string name="hydrometer_correction_temperature_default">60</string>
 	<string name="corrected_sg">Corrected SG</string>
-	<string name="calibration_text_format">Calibration Temperature: %01.0f%s</string>
+	<string name="calibration_text_format">Calibration Temperature: %1$01.0f%2$s</string>
 	
 	<!-- Starter Wort -->
 	
@@ -603,7 +603,7 @@
 	<string name="eula_refuse">No Thanks</string>
 
 	<string name="beg_for_review_title">Please consider writing a review</string>
-	<string name="beg_for_review_ok">Let's Make Beer!</string>
+	<string name="beg_for_review_ok">Let\'s Make Beer!</string>
 
 	<!-- Format Strings -->
 
