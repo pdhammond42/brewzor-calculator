@@ -87,7 +87,7 @@ public class MashInfusionCalculatorActivity extends Activity {
 
 		Mash infusion equation:
 		
-		Wa = (T2 - T1) X (0.2G + Wm) ÷ (Tw - T2)
+		Wa = (T2 - T1) X (0.2G + Wm) Ã· (Tw - T2)
 
 		where:
 		Tw =  the actual temperature of the infusion water

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="ISO-8859-1"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!-- 
 
     This file is part of Brewzor.
@@ -25,7 +25,7 @@
 	In general, things in all caps like "FAHRENHEIT" or references to 
 	other strings like "@string/double_default" should not be translated.
 	Only translate the words between the tags <string name=""></string>. 
-	There are also format strings like "%s%s (Usually 60 or 68°F)" and in 
+	There are also format strings like "%s%s (Usually 60 or 68Â°F)" and in 
 	that case, you would only translate the English words "Usually" and 
 	"or".  If a word doesn't translate into your language, just leave it 
 	as is.  Sometimes it can be hard to determine the context in which a 
@@ -179,7 +179,7 @@
 
 	<string name="hydrometer_calibration_temperature_pref">Hydrometer Calibration Temperature</string>
 	<string name="hydrometer_calibration_temperature_pref_default">60</string>
-	<string name="hydrometer_calibration_temperature_pref_summary_format">%s%s (Usually 60 or 68°F / 15 or 20°C)</string>
+	<string name="hydrometer_calibration_temperature_pref_summary_format">%s%s (Usually 60 or 68Â°F / 15 or 20Â°C)</string>
 
 	<string name="extract_mass_units_pref">DME / LME Weight</string>
 	<string name="extract_mass_units_pref_summary">Grams, Kilograms, Ounces, Pounds</string>
@@ -224,7 +224,7 @@
 	<string name="boil_minutes_pref_default">60</string>
 
 	<string name="mash_infusion_water_temperature_pref">Mash Infusion Water Temperature</string>
-	<string name="mash_infusion_water_temperature_pref_summary">Usually between 170°F and 212°F</string>
+	<string name="mash_infusion_water_temperature_pref_summary">Usually between 170Â°F and 212Â°F</string>
 	<string name="mash_infusion_water_temperature_pref_default">212</string>
 
 	<string name="equipment_settings">Equipment Settings</string>
@@ -418,7 +418,7 @@
 	<string name="unit_entry_hint">Enter gravity</string>
 
 	<string name="plato">Plato</string>
-	<string name="plato_abbr">°P</string>
+	<string name="plato_abbr">Â°P</string>
 	<string name="plato_plural">Plato</string>
 
 	<string name="sg">Specific Gravity</string>
@@ -433,7 +433,7 @@
 	
 	<string name="brix">Brix</string>
 	<string name="brix_plural">Brix</string>
-	<string name="brix_abbr">°Bx</string>
+	<string name="brix_abbr">Â°Bx</string>
 	<string name="brix_default">0</string>
 	
 	<!-- Temperature Conversion -->
@@ -441,11 +441,11 @@
 	<string name="temperature_conversions">Temperature Conversions</string>
 	
 	<string name="fahrenheit">Fahrenheit</string>
-	<string name="fahrenheit_abbr">°F</string>
+	<string name="fahrenheit_abbr">Â°F</string>
 	<string name="fahrenheit_plural">Fahrenheit</string>
 	
 	<string name="celsius">Celsius</string>
-	<string name="celsius_abbr">°C</string>
+	<string name="celsius_abbr">Â°C</string>
 	<string name="celsius_plural">Celsius</string>
 	
 	<!-- Color Conversion -->
@@ -580,11 +580,11 @@
 	<!-- Diastatic Power Units -->
 
 	<string name="lintner">Lintner</string>
-	<string name="lintner_abbr">°L</string>
+	<string name="lintner_abbr">Â°L</string>
 	<string name="lintner_plural">Lintner</string>
 
 	<string name="windisch_kolbach">Windisch-Kolbach</string>
-	<string name="windisch_kolbach_abbr">°WK</string>
+	<string name="windisch_kolbach_abbr">Â°WK</string>
 	<string name="windisch_kolbach_plural">Windisch-Kolbach</string>
 
 	<!-- GUI parameters -->

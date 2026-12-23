@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="ISO-8859-1"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!-- 
 
     This file is part of Brewzor.
@@ -25,7 +25,7 @@
 	In general, things in all caps like "FAHRENHEIT" or references to 
 	other strings like "@string/double_default" should not be translated.
 	Only translate the words between the tags <string name=""></string>. 
-	There are also format strings like "%s%s (Usually 60 or 68°F)" and in 
+	There are also format strings like "%s%s (Usually 60 or 68Â°F)" and in 
 	that case, you would only translate the English words "Usually" and 
 	"or".  If a word doesn't translate into your language, just leave it 
 	as is.  Sometimes it can be hard to determine the context in which a 
@@ -39,115 +39,115 @@
 
 	<!-- Strings -->
 
-    <string name="app_name_long">Brewzor: calculadora para elaboración de cerveza</string>
+    <string name="app_name_long">Brewzor: calculadora para elaboraciÃ³n de cerveza</string>
 
 	<!-- Preferences -->	
 	
 	<string name="set_preferences">fija preferencias</string>
 	<string name="preference_screen_title">preferencias de Brewzor</string>
 
-	<string name="general_settings">configuración general</string>
+	<string name="general_settings">configuraciÃ³n general</string>
 
 	<string name="global_unit_change_pref">cambio de unidades global</string>
-	<string name="global_unit_change_pref_summary">utiliza esto para cambiar todas las unidades (métricos / EU) a la vez</string>
+	<string name="global_unit_change_pref_summary">utiliza esto para cambiar todas las unidades (mÃ©tricos / EU) a la vez</string>
 
 	<string name="temperature_units_pref">temperatura</string>
-	<string name="temperature_units_pref_summary">centígrado, Fahrenheit</string>
+	<string name="temperature_units_pref_summary">centÃ­grado, Fahrenheit</string>
 
 	<string name="gravity_units_pref">Gravedad</string>
 	<string name="gravity_units_pref_summary">SG, Plato, GU, Brix</string>
 
-	<string name="use_refractometer_correction_pref">usa factor de corrección de refractómetro</string>
-	<string name="use_refractometer_correction_pref_summaryoff">factor de corrección de refractómetro no se aplicará</string>
-	<string name="use_refractometer_correction_pref_summaryon">factor de corrección de refractómetro si se aplicará</string>
+	<string name="use_refractometer_correction_pref">usa factor de correcciÃ³n de refractÃ³metro</string>
+	<string name="use_refractometer_correction_pref_summaryoff">factor de correcciÃ³n de refractÃ³metro no se aplicarÃ¡</string>
+	<string name="use_refractometer_correction_pref_summaryon">factor de correcciÃ³n de refractÃ³metro si se aplicarÃ¡</string>
 
-	<string name="refractometer_correction_factor_pref">factor de refractómetro de corrección</string>
+	<string name="refractometer_correction_factor_pref">factor de refractÃ³metro de correcciÃ³n</string>
 	<string name="refractometer_correction_factor_pref_format">%s (cuenta por todo los componentes que no constituyen azucar en la mosto)</string>
 	
-	<string name="pressure_units_pref">presión</string>
-	<string name="pressure_units_pref_summary">PSI, kPa, Bar, atmósfera</string>
+	<string name="pressure_units_pref">presiÃ³n</string>
+	<string name="pressure_units_pref_summary">PSI, kPa, Bar, atmÃ³sfera</string>
 
-	<string name="hydrometer_calibration_temperature_pref">temperatura de calibración de hidrómetro</string>
-	<string name="hydrometer_calibration_temperature_pref_summary_format">%s%s (normalmente 60 y 68°F / 15 y 20°C)</string>
+	<string name="hydrometer_calibration_temperature_pref">temperatura de calibraciÃ³n de hidrÃ³metro</string>
+	<string name="hydrometer_calibration_temperature_pref_summary_format">%s%s (normalmente 60 y 68Â°F / 15 y 20Â°C)</string>
 
 	<string name="extract_mass_units_pref">DME / LME peso</string>
 	<string name="extract_mass_units_pref_summary">gramos, kilogramos, onzas, libras</string>
 	
-	<string name="batch_settings">configuración de lote</string>
+	<string name="batch_settings">configuraciÃ³n de lote</string>
 	
 	<string name="batch_volume_units_pref">lote volumen unidades</string>
-	<string name="batch_volume_units_pref_summary">quartos, galónes, litros, etc.</string>
-	<string name="batch_volume_units_pref_default">galón</string>
+	<string name="batch_volume_units_pref_summary">quartos, galÃ³nes, litros, etc.</string>
+	<string name="batch_volume_units_pref_default">galÃ³n</string>
 
 	<string name="final_volume_pref">volumen de lote final</string>
-	<string name="final_volume_pref_summary">quartos, galónes, litros, etc.</string>
+	<string name="final_volume_pref_summary">quartos, galÃ³nes, litros, etc.</string>
 
 	<string name="grain_mass_units_pref">unidades de peso del grano</string>
 	<string name="grain_mass_units_pref_summary">gramos, kilogramos, onzas, libras</string>
 
-	<string name="water_to_grain_ratio_pref">proporción de agua / grano</string>
+	<string name="water_to_grain_ratio_pref">proporciÃ³n de agua / grano</string>
 	<string name="water_to_grain_ratio_pref_summary_format">%s %s por %s (normalmente equivalente a 1-1.25 quartos por libra)</string>
 
-	<string name="grain_absorption_ratio_pref">proporción de absorción del grano</string>
+	<string name="grain_absorption_ratio_pref">proporciÃ³n de absorciÃ³n del grano</string>
 	<string name="grain_absorption_ratio_pref_summary_format">%s %s por %s (normalmente equivalente a 1-1.25 quartos por libra)</string>
 
-	<string name="grain_volume_ratio_pref">agua To grano proporción</string>
+	<string name="grain_volume_ratio_pref">agua To grano proporciÃ³n</string>
 	<string name="grain_volume_ratio_pref_summary_format">%s %s por %s (normalmente equivalente a 1-1.25 quartos por libra)</string>
 
 	<string name="boil_minutos_pref">minutos de hervor</string>
 	<string name="boil_minutos_pref_summary">normalmente 60-90 minutos</string>
 
-	<string name="mash_infusion_water_temperature_pref">temperatura de agua de maceración de malta</string>
-	<string name="mash_infusion_water_temperature_pref_summary">normalmente entre 170°F y 212°F</string>
+	<string name="mash_infusion_water_temperature_pref">temperatura de agua de maceraciÃ³n de malta</string>
+	<string name="mash_infusion_water_temperature_pref_summary">normalmente entre 170Â°F y 212Â°F</string>
 
-	<string name="equipment_settings">configuración de equipo</string>
+	<string name="equipment_settings">configuraciÃ³n de equipo</string>
 
-	<string name="diameter_height_units_pref">diámetro de olla de cocción / unidades de altura</string>
+	<string name="diameter_height_units_pref">diÃ¡metro de olla de cocciÃ³n / unidades de altura</string>
 	<string name="diameter_height_units_pref_summary">centimetros, pulgadas</string>
 
-	<string name="kettle_diameter_pref">diámetro de olla de cocción</string>
-	<string name="kettle_diameter_pref_summary">usado para cálculos de volumen</string>
+	<string name="kettle_diameter_pref">diÃ¡metro de olla de cocciÃ³n</string>
+	<string name="kettle_diameter_pref_summary">usado para cÃ¡lculos de volumen</string>
 
 	<string name="false_bottom_height_pref">altura de doble fondo</string>
-	<string name="false_bottom_height_pref_summary">usado para cálculos de volumen</string>
+	<string name="false_bottom_height_pref_summary">usado para cÃ¡lculos de volumen</string>
 
-	<string name="equipment_loss_pref">total pérdido de equipo</string>
-	<string name="equipment_loss_pref_summary_format">%s %s (cálculado sumando volumen del tonel de malta vacante y afrecho pérdido, etc.)</string>
+	<string name="equipment_loss_pref">total pÃ©rdido de equipo</string>
+	<string name="equipment_loss_pref_summary_format">%s %s (cÃ¡lculado sumando volumen del tonel de malta vacante y afrecho pÃ©rdido, etc.)</string>
 
-	<string name="evaporation_rate_pref">rato de evaporación % por hora</string>
+	<string name="evaporation_rate_pref">rato de evaporaciÃ³n % por hora</string>
 	<string name="evaporation_rate_pref_summary">Normalmente entre 5 y 15%</string>
 
-	<string name="correct_for_expansion_pref">ajusta para la expansión del calor</string>
-	<string name="correct_for_expansion_pref_summary">utiliza la cantidad pérdido a enfriamiento para compensar volumenes calculados para la expansión del calor</string>
+	<string name="correct_for_expansion_pref">ajusta para la expansiÃ³n del calor</string>
+	<string name="correct_for_expansion_pref_summary">utiliza la cantidad pÃ©rdido a enfriamiento para compensar volumenes calculados para la expansiÃ³n del calor</string>
 
-	<string name="cooling_loss_percentage_pref">preferido porcentaje pérdido a enfriamiento</string>
-	<string name="cooling_loss_percentage_pref_summary">normalmente 4% para hervor y 3% para temperatura de maceración</string>
+	<string name="cooling_loss_percentage_pref">preferido porcentaje pÃ©rdido a enfriamiento</string>
+	<string name="cooling_loss_percentage_pref_summary">normalmente 4% para hervor y 3% para temperatura de maceraciÃ³n</string>
 	
-	<!-- gravedad corrección de -->
+	<!-- gravedad correcciÃ³n de -->
 	
-	<string name="gravity_correction">corrección de gravedad</string>
+	<string name="gravity_correction">correcciÃ³n de gravedad</string>
 	<string name="current_gravity">gravedad actual</string>
 	<string name="desired_gravity">gravedad deseado</string>
 	<string name="wort_volume">volumen de mosto</string>
-	<string name="add_water_format">añade %02.2f %s de agua.</string>
-	<string name="add_extract_format">"añade %02.2f %s DME\n o \nañade %02.2f %s LME"</string>
+	<string name="add_water_format">aÃ±ade %02.2f %s de agua.</string>
+	<string name="add_extract_format">"aÃ±ade %02.2f %s DME\n o \naÃ±ade %02.2f %s LME"</string>
 	<string name="add_nothing_format">Todo bien.</string>
 	
 	<!-- Cylinder volumen -->
 	
-	<string name="cylinder_volume">volumen de olla de cocción</string>
-	<string name="kettle_diameter">diámetro</string>
+	<string name="cylinder_volume">volumen de olla de cocciÃ³n</string>
+	<string name="kettle_diameter">diÃ¡metro</string>
 	<string name="measured_height">altura</string>
 	<string name="false_bottom_height">doble fondo</string>
-	<string name="kettle_diameter_summary">El diámetro de su olla de cocción</string>
+	<string name="kettle_diameter_summary">El diÃ¡metro de su olla de cocciÃ³n</string>
 	<string name="false_bottom_height_summary">utiliza 0 (zero) si no cuenta con doble fondo, o utiliza la alura.</string>
-	<string name="correct_for_expansion_format">%01.0f%% expansión del calor</string>
-	<string name="correct_for_loss_format">%01.0f%% pérdido en enfríamiento</string>
-	<string name="no_expansion">expansión ausente</string>
+	<string name="correct_for_expansion_format">%01.0f%% expansiÃ³n del calor</string>
+	<string name="correct_for_loss_format">%01.0f%% pÃ©rdido en enfrÃ­amiento</string>
+	<string name="no_expansion">expansiÃ³n ausente</string>
 
 	<!-- Cylinder altura -->
 	
-	<string name="cylinder_height">altura de olla de cocción por volumen</string>
+	<string name="cylinder_height">altura de olla de cocciÃ³n por volumen</string>
 	<string name="desired_volume">volumen</string>
 
 	<!-- malteado temperatura -->
@@ -159,29 +159,29 @@
 	<string name="target_mash_temperature">temperatura de macerado deseada</string>
 	<string name="calculated_strike_water_temperature_format">%02.1f%s</string>
 
-	<!-- macerado maceración -->
+	<!-- macerado maceraciÃ³n -->
 
-	<string name="mash_infusion">infusión de macerado</string>
+	<string name="mash_infusion">infusiÃ³n de macerado</string>
 	<string name="mash_infusion_current_mash_temperature">temperatura actual</string>
 	<string name="mash_infusion_grain_weight">peso de grano</string>
 	<string name="mash_infusion_water_in_mash_volume">agua in macerado</string>
 	<string name="mash_infusion_target_mash_temperature">temperatura deseada</string>
-	<string name="mash_infusion_infusion_temperature">temperatura de infusión</string>
+	<string name="mash_infusion_infusion_temperature">temperatura de infusiÃ³n</string>
 
-	<!-- decocción -->
+	<!-- decocciÃ³n -->
 
-	<string name="decoction_volume">volumen de decocción</string>
+	<string name="decoction_volume">volumen de decocciÃ³n</string>
 
-	<!-- lote aspersión -->
+	<!-- lote aspersiÃ³n -->
 
-	<string name="batch_sparge">aspersión de lote</string>
+	<string name="batch_sparge">aspersiÃ³n de lote</string>
 	<string name="batch_sparge_grain_weight">peso de grano</string>
 	<string name="batch_sparge_strike_volume">volumen de malteado</string>
 	<string name="batch_sparge_boil_volume">volumen de hervor</string>
-	<string name="batch_sparge_water_to_grain_ratio">proporción de agua / grano</string>
-	<string name="batch_sparge_grain_absorption_volume">volumen de absorción de grano</string>
-	<string name="batch_sparge_first_sparge_volume">volumen de primer aspersión</string>
-	<string name="batch_sparge_second_sparge_volume">volumen de segundo aspersión</string>
+	<string name="batch_sparge_water_to_grain_ratio">proporciÃ³n de agua / grano</string>
+	<string name="batch_sparge_grain_absorption_volume">volumen de absorciÃ³n de grano</string>
+	<string name="batch_sparge_first_sparge_volume">volumen de primer aspersiÃ³n</string>
+	<string name="batch_sparge_second_sparge_volume">volumen de segundo aspersiÃ³n</string>
 	<string name="batch_sparge_total_mash_volume">volumen total de macerado</string>
 	<string name="batch_sparge_water_to_grain_ratio_format">%s/%s</string>
 
@@ -190,62 +190,62 @@
 	<string name="boil_off">hervor</string>
 	<string name="starting_volume">volumen a partir</string>
 	<string name="ending_volume">volumen terminado</string>
-	<string name="evaporation_rate">rato de evaporación</string>
+	<string name="evaporation_rate">rato de evaporaciÃ³n</string>
 	<string name="boil_time">minutos de hervor</string>
 	<string name="volume_boiled_off">volumen evaporado</string>
 	<string name="cooling_loss_percentage">porcentaje perdido en enfriamiento</string>
 	<string name="cooling_loss_volume">volumen perdido en enfriamiento</string>
 	
-	<!-- carbonatación -->
+	<!-- carbonataciÃ³n -->
 	
-	<string name="carbonation">carbonatación</string>
+	<string name="carbonation">carbonataciÃ³n</string>
 	<string name="volumes_co2_desired">volumenes de CO2 deseado</string>
 	<string name="beer_temperature">temperatura de cerveza</string>
 	<string name="beer_volume">volumen de cerveza</string>
-	<string name="co2_pressure">presión de CO2</string>
-	<string name="corn_sugar">azúcar de maíz</string>
-	<string name="table_sugar">azúcar de mesa</string>
+	<string name="co2_pressure">presiÃ³n de CO2</string>
+	<string name="corn_sugar">azÃºcar de maÃ­z</string>
+	<string name="table_sugar">azÃºcar de mesa</string>
 	<string name="dme">DME (75% AA)</string>
 
-	<!-- alcohol / atenuación -->
+	<!-- alcohol / atenuaciÃ³n -->
 
-	<string name="alcohol_attenuation">alcohol / atenuación</string>
-	<string name="alcohol_attenuation_units">unidades de atenuación</string>
+	<string name="alcohol_attenuation">alcohol / atenuaciÃ³n</string>
+	<string name="alcohol_attenuation_units">unidades de atenuaciÃ³n</string>
 	<string name="alcohol_attenuation_current_gravity">gravedad actual</string>
 	<string name="alcohol_attenuation_original_gravity">gravedad original</string>
 	<string name="alcohol_attenuation_abv">alcohol por volumen</string>
 	<string name="alcohol_attenuation_abw">alcohol por peso</string>
-	<string name="alcohol_attenuation_apparent_attenuation">atenuación aparente</string>
-	<string name="alcohol_attenuation_real_attenuation">atenuación verdadero</string>
+	<string name="alcohol_attenuation_apparent_attenuation">atenuaciÃ³n aparente</string>
+	<string name="alcohol_attenuation_real_attenuation">atenuaciÃ³n verdadero</string>
 	<string name="alcohol_attenuation_result_format">%01.2f %%</string>
-	<string name="alcohol_attenuation_calories">calorías por 12 oz fl</string>
+	<string name="alcohol_attenuation_calories">calorÃ­as por 12 oz fl</string>
 
-	<!-- refractómetro -->
+	<!-- refractÃ³metro -->
 
-	<string name="refractometer">refractómetro</string>
+	<string name="refractometer">refractÃ³metro</string>
 	<string name="refractometer_unfermented_wort">mosto sin fermentar</string>
-	<string name="refractometer_fermenting_wort">mosto de fermentación</string>
+	<string name="refractometer_fermenting_wort">mosto de fermentaciÃ³n</string>
 	<string name="refractometer_finished_beer">cerveza terminada</string>
 	<string name="refractometer_calibrate">calibrar</string>
-	<string name="refractometer_hydrometer_reading">medida de hidrómetro</string>
-	<string name="refractometer_refractometer_reading">medida de refractómetro</string>
+	<string name="refractometer_hydrometer_reading">medida de hidrÃ³metro</string>
+	<string name="refractometer_refractometer_reading">medida de refractÃ³metro</string>
 	<string name="refractometer_original_gravity">gravedad original</string>
 	<string name="refractometer_corrected_gravity">gravedad rectificado</string>
 	<string name="refractometer_percent_abv">porcentaje ABV</string>
 	<string name="refractometer_percent_abw">porcentaje ABW</string>
-	<string name="refractometer_apparent_attenuation">atenuación aparente</string>
-	<string name="refractometer_real_attenuation">atenuación real</string>
-	<string name="refractometer_correction_factor">factor de corrección</string>
+	<string name="refractometer_apparent_attenuation">atenuaciÃ³n aparente</string>
+	<string name="refractometer_real_attenuation">atenuaciÃ³n real</string>
+	<string name="refractometer_correction_factor">factor de correcciÃ³n</string>
 	<string name="refractometer_correction_factor_format">%01.4f</string>
 	<string name="refractometer_percent_sign">%</string>
-	<string name="refractometer_save_to_prefences">guardar factor de corrección a mis preferencias</string>
+	<string name="refractometer_save_to_prefences">guardar factor de correcciÃ³n a mis preferencias</string>
 
-	<!-- hidrómetro corrección de -->
+	<!-- hidrÃ³metro correcciÃ³n de -->
 
-	<string name="hydrometer_correction">corrección de hidrómetro</string>
+	<string name="hydrometer_correction">correcciÃ³n de hidrÃ³metro</string>
 	<string name="temperature">temperatura</string>
 	<string name="corrected_sg">GE rectificacado</string>
-	<string name="calibration_text_format">temperatura de calibración: %01.0f%s</string>
+	<string name="calibration_text_format">temperatura de calibraciÃ³n: %01.0f%s</string>
 	
 	<!-- entrante mosto -->
 	
@@ -262,7 +262,7 @@
 	<string name="unit_gravity">gravedad</string>
 	<string name="unit_temperature">temperatura</string>
 	<string name="unit_volume">volumen</string>
-	<string name="unit_pressure">presión</string>
+	<string name="unit_pressure">presiÃ³n</string>
 	<string name="no_list_items">nada se encuentra</string>
 	<string name="measurement_system_us">EU</string>
 	<string name="measurement_system_metric">Metric</string>
@@ -273,10 +273,10 @@
 	<string name="unit_entry_hint">ingresa gravedad</string>
 
 	<string name="plato">Plato</string>
-	<string name="plato_abbr">°P</string>
+	<string name="plato_abbr">Â°P</string>
 	<string name="plato_plural">Plato</string>
 
-	<string name="sg">Gravedad Específica</string>
+	<string name="sg">Gravedad EspecÃ­fica</string>
 	<string name="sg_plural">SG</string>
 	<string name="sg_abbr">SG</string>
 
@@ -286,19 +286,19 @@
 	
 	<string name="brix">Brix</string>
 	<string name="brix_plural">Brix</string>
-	<string name="brix_abbr">°Bx</string>
+	<string name="brix_abbr">Â°Bx</string>
 	
 	<!-- temperatura conversion -->
 	
 	<string name="temperature_conversions">conversiones de temperatura</string>
 	
 	<string name="fahrenheit">fahrenheit</string>
-	<string name="fahrenheit_abbr">°F</string>
+	<string name="fahrenheit_abbr">Â°F</string>
 	<string name="fahrenheit_plural">fahrenheit</string>
 	
-	<string name="celsius">centígrados</string>
-	<string name="celsius_abbr">°C</string>
-	<string name="celsius_plural">centígrados</string>
+	<string name="celsius">centÃ­grados</string>
+	<string name="celsius_abbr">Â°C</string>
+	<string name="celsius_plural">centÃ­grados</string>
 	
 	<!-- masa conversion -->
 
@@ -344,9 +344,9 @@
 	<string name="fluid_ounce_abbr">fl oz</string>
 	<string name="fluid_ounce_plural">onzas liquidos</string>
 
-	<string name="cubic_inch">pulgadas cúbicos</string>
+	<string name="cubic_inch">pulgadas cÃºbicos</string>
 	<string name="cubic_inch_abbr">cu in</string>
-	<string name="cubic_inch_plural">pulgadas cúbicos</string>
+	<string name="cubic_inch_plural">pulgadas cÃºbicos</string>
 
 	<string name="cup">copa</string>
 	<string name="cup_abbr">c</string>
@@ -384,7 +384,7 @@
 	<string name="quart_abbr">qt</string>
 	<string name="quart_plural">quartos</string>
 	
-	<string name="gallon">galón</string>
+	<string name="gallon">galÃ³n</string>
 	<string name="gallon_abbr">gal</string>
 	<string name="gallon_plural">galones</string>
 	
@@ -402,7 +402,7 @@
 	<string name="centimeter_abbr">cm</string>
 	<string name="centimeter_plural">centimetros</string>
 	
-	<!-- presión conversion -->
+	<!-- presiÃ³n conversion -->
 	<string name="psi">libras por pulgadas cuadradas</string>
 	<string name="psi_abbr">psi</string>
 	<string name="psi_plural">libras por pulgadas cuadradas</string>
@@ -415,9 +415,9 @@
 	<string name="bar_abbr">bar</string>
 	<string name="bar_plural">Bars</string>
 
-	<string name="atmosphere">atmósfera</string>
+	<string name="atmosphere">atmÃ³sfera</string>
 	<string name="atmosphere_abbr">atm</string>
-	<string name="atmosphere_plural">atmósferas</string>
+	<string name="atmosphere_plural">atmÃ³sferas</string>
 
 	<!-- GUI parameters -->
 
@@ -426,15 +426,15 @@
 	<string name="crash_report_mail_subject">reporte de quiebras de Brewzor </string>
 	<string name="crash_report_mail_body">detalles de quiebra: \n</string>
 	<string name="crash_report_dialog_title">enviar registro de errores?</string>
-	<string name="crash_report_dialog_text">Hemos detectado una quiebra previa. ¿Desea enviar el registro de errores a el desarrollador en el futuro para ayudar el desarrollo de esta programa?</string>
-	<string name="crash_report_dialog_ok">Si, te ayudará!</string>
+	<string name="crash_report_dialog_text">Hemos detectado una quiebra previa. Â¿Desea enviar el registro de errores a el desarrollador en el futuro para ayudar el desarrollo de esta programa?</string>
+	<string name="crash_report_dialog_ok">Si, te ayudarÃ¡!</string>
 	<string name="crash_report_dialog_cancel">No</string>
 
 	<string name="eula_title">EULA</string>
 	<string name="eula_accept">acepto</string>
 	<string name="eula_refuse">No gracias</string>
 
-	<string name="beg_for_review_title">Considera escribieno una crítica!</string>
+	<string name="beg_for_review_title">Considera escribieno una crÃ­tica!</string>
 	<string name="beg_for_review_ok">Ahora, haceremos cerveza!</string>
 		
 </resources>

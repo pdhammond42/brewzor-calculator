@@ -178,7 +178,7 @@ public class CarbonationCalculatorActivity extends Activity {
 		// The formula for setting the regulator to the correct 
 		// pressure, P (in pounds per square inch, or PSI) for 
 		// the desired level of carbonation, V (in volumes of CO2) 
-		// at a beer temperature of T (in °F) is:
+		// at a beer temperature of T (in Â°F) is:
 		//P = -16.6999 - (0.0101059 * T) + (0.00116512 * T2) + (0.173354 * T * V) + (4.24267 * V) - (0.0684226 * V2)
 		
 		// convert temp to F and volume to liters for the calculation

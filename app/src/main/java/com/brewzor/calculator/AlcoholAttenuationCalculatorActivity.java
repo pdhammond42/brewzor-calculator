@@ -143,14 +143,14 @@ public class AlcoholAttenuationCalculatorActivity extends Activity {
 		originalGravity.convert(Gravity.Unit.PLATO);
 		currentGravity.convert(Gravity.Unit.PLATO);
 		
-		// RE = 0.1808*ºP(initial) + 0.8192*ºP(final)
+		// RE = 0.1808*ÂºP(initial) + 0.8192*ÂºP(final)
 		double re_raw = 0.1808 * originalGravity.getValue() + 0.8192 * currentGravity.getValue();
 		
-		// AA = 1 - [ºP(final) / ºP(initial)]
+		// AA = 1 - [ÂºP(final) / ÂºP(initial)]
 		double aa_raw = 1 - (currentGravity.getValue() / originalGravity.getValue());
 		if (aa_raw > 1 || aa_raw < 0) aa_raw = 0;
 		
-		// RA = 1 - [RE / ºP(initial)]
+		// RA = 1 - [RE / ÂºP(initial)]
 		double ra_raw = 1 - (re_raw / originalGravity.getValue());
 		if (ra_raw > 1 || ra_raw < 0) ra_raw = 0;
 		
