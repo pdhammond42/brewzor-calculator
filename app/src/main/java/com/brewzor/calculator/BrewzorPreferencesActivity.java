@@ -163,7 +163,7 @@ public class BrewzorPreferencesActivity extends PreferenceActivity {
 		pref.setSummary(color.getLabelPlural());
 			
 		pref = findPreference(Preferences.GLOBAL_REFRACTOMETER_CORRECTION_FACTOR);
-		pref.setSummary(getString(R.string.refractometer_correction_factor_pref_format, sPref.getString(Preferences.GLOBAL_REFRACTOMETER_CORRECTION_FACTOR, "1.04"), volume.getLabelPlural()));
+		pref.setSummary(getString(R.string.refractometer_correction_factor_pref_format, sPref.getString(Preferences.GLOBAL_REFRACTOMETER_CORRECTION_FACTOR, "1.04")));
 
 		pref = findPreference(Preferences.GLOBAL_EXTRACT_MASS_UNIT);
 		mass.setType(mass.typeFromPref(Preferences.GLOBAL_EXTRACT_MASS_UNIT, Mass.Unit.OUNCE));

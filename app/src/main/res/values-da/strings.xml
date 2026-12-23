@@ -103,7 +103,7 @@
 <string name="correct_for_expansion_pref_summary">Brug værdien fra køletabet til at kompensere det beregnede volumen for varmeudvidelsen.</string>
 <string name="cooling_loss_percentage_pref">Køletab</string>
 
-<string name="cooling_loss_percentage_pref_summary">Normalt 4% ved kogning og 3% ved mæskning</string>
+<string name="cooling_loss_percentage_pref_summary" formatted="false">Normalt 4% ved kogning og 3% ved mæskning</string>
 
 <string name="gravity_correction">Vægtfylde korrektion</string>
 <string name="current_gravity">Nuværende</string>
@@ -177,7 +177,7 @@
 <string name="co2_pressure">CO2 tryk</string>
 <string name="corn_sugar">Glukose</string>
 <string name="table_sugar">Hvidt sukker</string>
-<string name="dme">Tørret maltekstrakt (75% AA)</string>
+<string name="dme" formatted="false">Tørret maltekstrakt (75% AA)</string>
 
 <!-- Alcohol / Attenuation -->
 <string name="alcohol_attenuation">Forgæring</string>

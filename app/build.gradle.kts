@@ -20,6 +20,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    lint {
+        // The Danish and Spanish translations are partial. Missing text is shown in English.
+        warning += "MissingTranslation"
+    }
+
     // Google's encrypted dependency list, which F-Droid does not accept.
     dependenciesInfo {
         includeInApk = false

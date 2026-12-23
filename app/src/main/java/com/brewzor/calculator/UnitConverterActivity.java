@@ -278,7 +278,7 @@ public class UnitConverterActivity extends ListActivity {
         if(convertedList != null && convertedList.size() > 0){
             unitListAdapter.notifyDataSetChanged();
             for(int i=0;i<convertedList.size();i++)
-            unitListAdapter.add(convertedList.get(i));
+                unitListAdapter.add(convertedList.get(i));
             unitListAdapter.notifyDataSetChanged();
         }
 

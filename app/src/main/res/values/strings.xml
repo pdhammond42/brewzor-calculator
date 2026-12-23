@@ -254,7 +254,7 @@
 	<string name="correct_for_expansion_pref_default">true</string>
 
 	<string name="cooling_loss_percentage_pref">Cooling Loss Percentage</string>
-	<string name="cooling_loss_percentage_pref_summary">Usually 4% for boiling and 3% for mash temperatures</string>
+	<string name="cooling_loss_percentage_pref_summary" formatted="false">Usually 4% for boiling and 3% for mash temperatures</string>
 	<string name="cooling_loss_percentage_pref_default">4</string>
 	
 	<!-- Gravity Correction -->
@@ -349,7 +349,7 @@
 	<string name="co2_pressure">CO2 Pressure</string>
 	<string name="corn_sugar">Corn Sugar</string>
 	<string name="table_sugar">Table Sugar</string>
-	<string name="dme">DME (75% AA)</string>
+	<string name="dme" formatted="false">DME (75% AA)</string>
 
 	<!-- Alcohol / Attenuation -->
 

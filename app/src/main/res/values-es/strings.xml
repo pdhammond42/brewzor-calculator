@@ -121,7 +121,7 @@
 	<string name="correct_for_expansion_pref_summary">utiliza la cantidad pérdido a enfriamiento para compensar volumenes calculados para la expansión del calor</string>
 
 	<string name="cooling_loss_percentage_pref">preferido porcentaje pérdido a enfriamiento</string>
-	<string name="cooling_loss_percentage_pref_summary">normalmente 4% para hervor y 3% para temperatura de maceración</string>
+	<string name="cooling_loss_percentage_pref_summary" formatted="false">normalmente 4% para hervor y 3% para temperatura de maceración</string>
 	
 	<!-- gravedad corrección de -->
 	
@@ -205,7 +205,7 @@
 	<string name="co2_pressure">presión de CO2</string>
 	<string name="corn_sugar">azúcar de maíz</string>
 	<string name="table_sugar">azúcar de mesa</string>
-	<string name="dme">DME (75% AA)</string>
+	<string name="dme" formatted="false">DME (75% AA)</string>
 
 	<!-- alcohol / atenuación -->
 
