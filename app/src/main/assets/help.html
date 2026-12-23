@@ -76,132 +76,32 @@ small {
 
 <h1>Brewzor Help</h1>
 
-<p>For more information, visit our website: <a
-   href="http://brewzor.com">http://brewzor.com</a></p>
 
 <h2>Table of Contents:</h2>
 
 <ul>
-   <li><a href="#proversuscalculators"><b>Brewzor Pro versus Brewzor Calculator</b></a>
-   <li><a href="#mainmenu"><b>Main Menu</b></a>
-   <ul>
-      <li><a href="#newrecipe"><b>New Recipe</b></a></li>
-      <li><a href="#recipemanager"><b>Recipe Manager</b></a></li>
-         <ul>
-            <li><a href="#recipedetail">Recipe Detail</a></li>
-         </ul>
-      <li><a href="#calculators"><b>Brewing Calculators</b></a>
-         <ul>
-            <li><a href="#striketemperature">Strike Temperature Calculator</a></li>
-            <li><a href="#mashinfusion">Mash Infusion Calculator</a></li>
-            <li><a href="#decoctionvolume">Decoction Volume Calculator</a></li>
-            <li><a href="#batchsparge">Batch Sparge Calculator</a></li>
-            <li><a href="#gravitycorrection">Gravity Correction Calculator</a></li>
-            <li><a href="#boiloff">Boil Off Calculator</a></li>
-            <li><a href="#hopbitterness">Hop Bitterness Calculator</a></li>
-            <li><a href="#hopalphacorrection">Hop Alpha Correction Calculator</a></li>
-            <li><a href="#kettlevolume">Kettle Volume Calculator</a></li>
-            <li><a href="#yeastpitchingrate">Yeast Pitching Rate Calculator</a></li>
-            <li><a href="#carbonation">Carbonation Calculator</a></li>
-            <li><a href="#hydrometercorrection">Hydrometer Correction Calculator</a></li>
-            <li><a href="#alcoholattenuation">Alcohol / Attenuation Calculator</a></li>
-            <li><a href="#refractometer">Refractometer Calculator</a></li>
-            <li><a href="#styles">Styles Calculator</a></li>
-            <li><a href="#unitconverter">Unit Converter</a></li>
-         </ul>
-      <li><a href="#database"><b>Database</b></a></li>
-      <ul>
-         <li><a href="#databaseequipment">Equipment</a></li>
-         <li><a href="#databasefermentables">Fermentables</a></li>
-         <li><a href="#databasehops">Hops</a></li>
-         <li><a href="#databasemashprofiles">Mash Profiles</a></li>
-         <li><a href="#databasemiscs">Miscs</a></li>
-         <li><a href="#databasestyles">Styles</a></li>
-         <li><a href="#databasewater">Water</a></li>
-         <li><a href="#databaseyeast">Yeast</a></li>
-      </ul>
-      <li><a href="#settings"><b>Settings / Preferences</b></a></li>
-      <ul>
-         <li><a href="#prefschangemeasurementsystem">Change Measurement System</a></li>
-         <li><a href="#prefsgeneral">General</a></li>
-         <li><a href="#prefsbatch">Batch</a></li>
-         <li><a href="#prefsequipment">Equipment</a></li>
-         <li><a href="#prefsother">Other</a></li>
-      </ul>
-      <li><a href="#featurerequestsbugs"><b>Feature Requests / Bugs</b></a></li>
-   </ul>
-   </li>
-   </li>
-
+   <li><a href="#calculators">Brewing Calculators</a></li>
+   <li><a href="#striketemperature">Strike Temperature Calculator</a></li>
+   <li><a href="#mashinfusion">Mash Infusion Calculator</a></li>
+   <li><a href="#decoctionvolume">Decoction Volume Calculator</a></li>
+   <li><a href="#batchsparge">Batch Sparge Calculator</a></li>
+   <li><a href="#gravitycorrection">Gravity Correction Calculator</a></li>
+   <li><a href="#boiloff">Boil Off Calculator</a></li>
+   <li><a href="#kettlevolume">Kettle Volume Calculator</a></li>
+   <li><a href="#carbonation">Carbonation Calculator</a></li>
+   <li><a href="#hydrometercorrection">Hydrometer Correction Calculator</a></li>
+   <li><a href="#alcoholattenuation">Alcohol / Attenuation Calculator</a></li>
+   <li><a href="#refractometer">Refractometer Calculator</a></li>
+   <li><a href="#unitconverters">Unit Converter</a></li>
+   <li><a href="#settings">Settings / Preferences</a></li>
+   <li><a href="#prefschangemeasurementsystem">Change Measurement System</a></li>
+   <li><a href="#prefsgeneral">General</a></li>
+   <li><a href="#prefsbatch">Batch</a></li>
+   <li><a href="#prefsequipment">Equipment</a></li>
 </ul>
-<a name="proversuscalculators"></a>
-<h2>Brewzor Pro versus Brewzor Calculator:</h2>
-
-<p>Brewzor Calculator is a subset of the features found in Brewzor Pro.  Both applications are free, but some users don't need a fully functional recipe and brew manager.  For those people, Brewzor Calculator provides the same brewing calculators in Brewzor Pro, but in a smaller installed file size.</p>
-
-<a name="mainmenu"></a>
-<h2>Main Menu</h2>
-
-<p>Long tapping the Recipe Manager menu item displays a dialog for exporting or deleting all recipes in the database.</p>
-
-<a name="newrecipe"></a>
-<h3>New Recipe:</h3>
-
-<p>Click this menu option to create a new recipe.  Saves are handled automatically once you have entered a recipe name.</p>
-
-<a name="recipemanager"></a>
-<h3>Recipe Manager:</h3>
-
-<p>This is a list of all the recipes in the recipe database.  You may import additional recipes by clicking Menu and then clicking Import.</p>
-
-<p>If there are no recipes in the database, you will be presented with a button allowing you to import the default recipes via the internet or from BeerXML files stored on your phone.</p>
-
-<p><img src="images/recipe_list.png" /></p>
-
-<p>After importing records, you might see a lock icon next to your recipe name.  This indicates that Brewzor is using the values from your imported data instead of computing them itself.  When you see a lock icon, you are only allowed to change certain aspects of a recipe - basically things that don't affect the IBU, SRM, gravity, etc.  To make these items editable, change the Preference: Recipe Calculations to "Calculate gravity, color, and IBU"</p>
-
-<p>When available, Brewzor will try and display the recipe name, SRC/EBC (colored bar on the left), OG, IBU, and style.</p>
-
-<p>Clicking on a recipe from the list will take you to the recipe detail screen for that particular recipe.  Long tapping on a recipe in the list will present a menu for editing, exporting or deleting the recipe.</p>
-
-<a name="recipedetail"></a>
-<h3>Recipe Detail:</h3>
-
-<p>The recipe detail screen lets you edit a recipe.  A recipe name, efficiency, boil time, and equipment are all required before OG, color and IBU calculations can be performed.</p>
-
-<p>If the Preference: Recipe Calculations is set to "Use imported values for gravity, color and IBU calculations", a lock icon will appear next to all uneditable items.</p>
 
 <a name="calculators"></a>
 <h2>Calculators Included in Brewzor:</h2>
-
-<a name="hopbitterness"></a>
-<h3>Hop Bitterness Calculator:</h3>
-
-<p>The hop bitterness calculator lets you create a hop schedule for determining an estimate of IBUs.</p>
-
-<p>Before IBUs can be calculated, several things about the brew need to be defined.  Enter a boil volume, batch volume (the volume that goes into the fermenter) and the wort gravity.  You may optionally change the bitterness formula.  Now click the plus icon to add a hop charge.  You will be presented with the hop addition dialog.  Enter the information about your hop charge and click Add.</p>
-
-<p>Based on formulas found <a href="http://www.realbeer.com/hops/FAQ.html">here</a> and <a href="http://www.amazon.com/Designing-Great-Beers-Ultimate-Brewing/dp/0937381500">here</a>.</p>
-
-<a name="hopalphacorrection"></a>
-<h3>Hop Alpha Correction Calculator:</h3>
-
-<p>You've formulated your recipe and now that you're at the homebrew store, you see that their hops are a different alpha acid percent than your recipe calls for.  This calculator helps you figure out how much of the new hop you need to maintain the same bitterness in your final beer.</p>
-
-<p>Based on formulas found <a href="http://www.realbeer.com/hops/FAQ.html">here</a>.</p>
-
-<a name="yeastpitchingrate"></a>
-<h3>Yeast Pitching Rate Calculator:</h3>
-
-<p>One of the best ways to improve your beer is through pitching the proper amount of yeast.  Most calculators only provide a single step for propagating yeast.  Unfortunately, not all of us have the ability to make large starters.  That's where stepping up starters comes in.  You can create more yeast but repeating your starter step more than once.</p>
-
-<p>To use the calculator, first select the type of beer you're making (Ale or Lager).  Then select your yeast format (Liquid or Dry).  Enter the Original Gravity and Wort Volume.  Your yeast should have a date of manufacture stamped on it - enter that value in production date.  Enter the number of vials/packs you want to start with.  And finally select Basic Starter (no agitation) or Stir Plate (agitation).</p>
-
-<p>Once the above information has been entered, it is time to create a starter.  Click the Add Starter button.  A new starter will appear.  Move the slider until the Total Cells Grown amoutn turns green.  If you can't grow enough cells in one step (or the starter size is greater than your flask), click Step Up to create another starter step.  You can now adjust both sliders until your Total Cells Grown matches Cells Needed.</p>
-
-<p>Based on formulas found <a href="http://www.maltosefalcons.com/tech/yeast-propagation-and-maintenance-principles-and-practices">here</a> and <a href="http://sites.google.com/site/republicbrewpub/">here</a>.</p>
-
-<p>Although Brewzor is not affiliated with the site, I have found <a href="http://www.brewershardware.com/home.php">Brewer's Hardware</a> provides an affordable home stir plate solution.</p>
 
 <a name="gravitycorrection"></a>
 <h3>Gravity Correction:</h3>
@@ -513,13 +413,6 @@ SG<sub>c</sub> = SG<sub>m</sub> * (
             )
 </p>
 
-<a name="styles"></a>
-<h3>Styles:</h3>
-
-<p>The styles calculator shows information about styles imported via BeerXML.</p>
-
-<p>BJCP Style Guidelines are provided courtesy of the BJCP.  Copyright 2008, BJCP, Inc.  <a href="http://bjcp.org">More info</a>.</p>
-
 <a name="unitconverters"></a>
 <h3>Unit Converters:</h3>
 
@@ -540,63 +433,6 @@ included for convenience.</p>
 
 <hr />
 
-<a name="database"></a>
-<h3>Database:</h3>
-
-<p>When creating or adding items to a recipe, items stored in the database are available to help make this process easier.  Brewzor provides default data that may be imported into the application, or you may <a href="#beerxmlimport">import your own.</a></p>
-
-<p>The Brewzor database is based on the <a href="http://beerxml.com/beerxml.htm">BeerXML format</a>.</p>
-
-<a name="databaseequipment"></a>
-<h3>Equipment:</h3>
-
-<p>Based on the <a href="http://beerxml.com/beerxml.htm">BeerXML format</a>.</p>
-
-<a name="databasefermentables"></a>
-<h3>Fermentables:</h3>
-
-<p>Based on the <a href="http://beerxml.com/beerxml.htm">BeerXML format</a>.</p>
-
-<a name="databasehops"></a>
-<h3>Hops</h3>
-
-<p>Based on the <a href="http://beerxml.com/beerxml.htm">BeerXML format</a>.</p>
-
-<a name="databasemashprofiles"></a>
-<h3>Mash Profiles:</h3>
-
-<p>Based on the <a href="http://beerxml.com/beerxml.htm">BeerXML format</a>.</p>
-
-<a name="databasemiscs"></a>
-<h3>Miscs:</h3>
-
-<p>Based on the <a href="http://beerxml.com/beerxml.htm">BeerXML format</a>.</p>
-
-<a name="databasestyles"></a>
-<h3>Styles:</h3>
-
-<p>Based on the <a href="http://beerxml.com/beerxml.htm">BeerXML format</a>.</p>
-
-<a name="databasewater"></a>
-<h3>Water:</h3>
-
-<p>Based on the <a href="http://beerxml.com/beerxml.htm">BeerXML format</a>.</p>
-
-<a name="databaseyeast"></a>
-<h3>Yeast:</h3>
-
-<p>Based on the <a href="http://beerxml.com/beerxml.htm">BeerXML format</a>.</p>
-
-<a name="beerxmlimport"></a>
-<h3>BeerXML Import:</h3>
-
-<p>Importing from BeerXML can be done by clicking Menu from a Recipe Screen and then selecting the Import icon.  When the database is empty, an import button is also displayed when viewing.  Once on the import screen, you first select the input source (File or URL).  For URLs, simply type the URL into the edit field and click the "Import BeerXML Data" button.  To import from a file, <a href="http://www.openintents.org/en/node/159">OI File Manager</a> is required.  Once installed, you may browse the file system and pick files to import.</p>
-
-<a name="beerxmlexport"></a>
-<h3>BeerXML Export:</h3>
-
-Exporting to files requires <a href="http://www.openintents.org/en/node/159">OI File Manager</a>.  To export items from the database, navigate to the Database screen.  Long click on any database category and then select Export.  Next, choose a filename and location for the export.  
-
 <a name="settings"></a>
 <h2>Settings / Preferences:</h2>
 
@@ -615,16 +451,12 @@ temperature. Possibilities include Fahrenheit (F) and Celsius (C).</p>
 Possibilities include Specific Gravity (SG), Gravity Units or Points
 (GU), and Plato (P)</p>
 
-<p><b>Beer Color: </b>This is the unit used globall for beer color.  Possibilities includ SRM and EBC.</p>
+<p><b>Beer Color: </b>This is the unit used globally for beer color.  Possibilities include SRM and EBC.</p>
 
 <p><b>Pressure: </b>The unit of measurement used for pressure.  Possibilities include pounds per square inch (psi), kilopascals (kPa), bars (bar), and atmospheres (atm).</p>
 
 <p><b>DME / LME Weight: </b>The unit of measurement used for extract
 weight.</p>
-
-<p><b>Starter Volume: </b>Volume unit used when displaying starters.</p>
-
-<p><b>Hop Weight: </b>Mass unit used when displaying hops.</p>
 
 <a name="prefsbatch"></a>
 
@@ -636,10 +468,8 @@ volume. Possibilities include Quart, Gallon, and Liter.</p>
 <p><b>Mash Infusion Volume: </b>This is the unit used for mash infusion 
 volumes. Possibilities include Quart, Gallon, and Liter.</p>
 
-p><b>Grain Weight: </b>This is the unit used for grain
+<p><b>Grain Weight: </b>This is the unit used for grain
 weight. Possibilities include Gram, Kilogram, Ounces, and Pounds.</p>
-
-<p><b>Hop Bitterness Formula: </b>This is the formula used when calculating hop bitterness. Possibilities include Rager and Tinseth.</p>
 
 <a name="prefsequipment"></a>
 <h3>Equipment Settings</h3>
@@ -662,30 +492,6 @@ combination of both. The Brix Gravity Unit applies the correction factor
 throughout the application when necessary. This means you can measure
 your mash gravity in Brix and it other results will be automatically
 adjusted.</b></p>
-
-<p><b>First Wort Hop Utilization:</b> The percent utilization for first wort hops as compared to pellet hops added to a normal boil.</p>
-
-<p><b>Mash Hop Utilization:</b> The percent utilization for mash hops as compared to pellet hops added to a normal boil.</p>
-
-<p><b>Leaf Hop Utilization:</b> The percent utilization for leaf hops as compared to pellet hops added to a normal boil.</p>
-
-<p><b>Plug Hop Utilization:</b> The percent utilization for plug hops as comparef to peller hops added to a normal boil.</p>
-
-<a name="prefsother"></a>
-<h3>Other</h3>
-
-<p><b>Recipe Calculations: </b> Differences in how things like hop bitterness are be calculated from application to another, prompted this preference.  When set to "Use imported values...", Brewzor will use all values imported via BeerXML instead of calculating them internally.  When set to "Calculate gravity, color and IBU", Brewzor will calculate these values when possible.</p>
-
-<p><b>Screen Dimming: </b> When set to "The screen will dim normally", your phone's screen might dim or turn off while you're using Brewzor.  If you would like to keep the screen on while using Brewzor, change this preference to "The screen will stay on."  When keeping the screen on, your phone's battery usage will increase.</p>
-
-<p><b>Database Info: </b> Shows a record count for all tables and allows you to empty the database.</p>
-
-<p><b>Restore Default Settings: </b>Returns all settings to their initial values.</p>
-
-<a name="featurerequestsbugs"></a>
-<h2>Feature Requests / Bugs</h2>
-
-<p>If there is a feature you would like added to Brewzor, or if you would like to make a bug report, use this.</p>
 
 </body>
 </html>
