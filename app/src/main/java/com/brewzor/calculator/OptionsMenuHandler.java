@@ -31,18 +31,14 @@ import android.view.MenuItem;
 public class OptionsMenuHandler {
 	/* Handles item selections */
 	static public boolean showMenu(Activity activity, MenuItem item) {
-	    switch (item.getItemId()) {
-	    case R.id.options_menu_settings:
-	    	activity.startActivity(new Intent(activity.getBaseContext(), BrewzorPreferencesActivity.class));
-	        return true;
-	    case R.id.options_menu_about:
-	    	activity.startActivity(new Intent(activity.getBaseContext(), AboutActivity.class));
-	    	return true;
-	    case R.id.options_menu_help:
-	    	activity.startActivity(new Intent(activity.getBaseContext(), HelpActivity.class));
-	    	return true;
-	    }
-	    return false;
+		int id = item.getItemId();
+		Class<? extends Activity> screen;
+		if (id == R.id.options_menu_settings) screen = BrewzorPreferencesActivity.class;
+		else if (id == R.id.options_menu_about) screen = AboutActivity.class;
+		else if (id == R.id.options_menu_help) screen = HelpActivity.class;
+		else return false;
+		activity.startActivity(new Intent(activity, screen));
+		return true;
 	}
 	
 	static public boolean createMenu(Activity activity, Menu menu) {
