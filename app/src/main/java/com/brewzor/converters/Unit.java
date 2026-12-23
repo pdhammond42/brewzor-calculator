@@ -20,6 +20,8 @@
 */
 package com.brewzor.converters;
 
+import java.util.Locale;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.widget.EditText;
@@ -115,8 +117,7 @@ public abstract class Unit<T> {
 	 * @return the formatted value as a String
 	 */
 	public final String toString(int p) {
-		if (p == 0) return Integer.toString((int)getValue(p));
-		return Double.toString(getValue(p));
+		return String.format(Locale.ROOT, "%." + p + "f", getValue(p));
 	}
 
 	/**

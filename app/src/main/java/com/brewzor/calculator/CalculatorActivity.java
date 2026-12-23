@@ -20,9 +20,12 @@
 package com.brewzor.calculator;
 
 import android.app.Activity;
+import android.os.Build;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ScrollView;
 
 import com.brewzor.utils.EditWatcher;
 
@@ -39,6 +42,20 @@ abstract class CalculatorActivity extends Activity {
 
 	/** Reads the entries and shows the result. */
 	protected abstract void calculate();
+
+	/** Shows the layout clear of the system bars, scrolling if the keyboard leaves too little room. */
+	@Override
+	public void setContentView(int layout) {
+		ScrollView scroll = new ScrollView(this);
+		scroll.setFitsSystemWindows(true);
+		scroll.setFillViewport(true);
+		// Take the focus at first. An entry that already has it does not select its text when tapped.
+		scroll.setFocusableInTouchMode(true);
+		scroll.setDescendantFocusability(ViewGroup.FOCUS_BEFORE_DESCENDANTS);
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) scroll.setDefaultFocusHighlightEnabled(false);
+		getLayoutInflater().inflate(layout, scroll);
+		setContentView(scroll);
+	}
 
 	protected final void recalculateOnEdit(EditText entry) {
 		entry.addTextChangedListener(watcher);

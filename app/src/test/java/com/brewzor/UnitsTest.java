@@ -99,7 +99,8 @@ public class UnitsTest {
 		assertEquals(4.359, v.getValue(), 0);
 		assertEquals("4.36", v.toString());
 		v.setValue(Double.POSITIVE_INFINITY);
-		assertEquals("0.0", v.toString());
+		assertEquals("0.00", v.toString());
+		assertEquals("1.050", new Gravity(1.05, Gravity.Unit.SG, null, prefs).toString());
 	}
 
 	@Test

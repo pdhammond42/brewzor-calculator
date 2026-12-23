@@ -129,7 +129,7 @@ public class AlcoholAttenuationCalculatorActivity extends CalculatorActivity {
 
 		// ABW = (0.79*ABV) / FG
 		double abw_raw = (0.79 * abv_raw) / currentGravity.compare(Gravity.Unit.SG);
-		if (abw_raw > 1 || abw_raw < 0) abw_raw = 0;
+		if (abw_raw > 1 || abw_raw <= 0) abw_raw = 0;
 	
 		// cal/12 oz beer = [6.9*ABW + 4.0*(RE - 0.1)]*FG*3.55
 		//double calories_raw = (6.9 * abw_raw + 4.0 * (re_raw - 0.1)) * currentGravity.getValue() * 3.55;
